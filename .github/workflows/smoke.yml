@@ -1,0 +1,30 @@
+# Opens the built app on a throwaway Mac and presses the side buttons of a simulated mouse.
+name: Smoke
+on:
+  push:
+    branches: ['ci/smoke']
+permissions:
+  contents: write
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, xcode-27]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke test
+        run: bash smoke/smoke.sh > /tmp/console.txt 2>&1 || true
+      - name: Hand over the result
+        if: always()
+        env:
+          OS: ${{ matrix.os }}
+        run: |
+          mkdir -p /tmp/out && cp /tmp/console.txt /tmp/out/ && cd /tmp/out
+          echo "$GITHUB_SHA" > info.txt
+          git init -q -b result
+          git config user.name github-actions && git config user.email github-actions@github.com
+          git add -A && git commit -q -m "Smoke test of ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "result:build-output/ci/smoke-$OS"
