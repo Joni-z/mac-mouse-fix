@@ -193,16 +193,14 @@ class GeneralTabController: NSViewController {
                             enableTimeoutTimer?.resume()
                         }
                         
-                    } else { /// error != nil
-                        
-                        guard let error = error else { assert(false); return }
-                        
-                        
-                        if #available(macOS 13.0, *), error.domain == "SMAppServiceErrorDomain", error.code == 1 {
-                            
-                            Toasts.showSimpleToast(name: "k-is-disabled-toast")
+                    } else if let error = error {
+                        DispatchQueue.main.async {
+                            if #available(macOS 13.0, *), error.domain == "SMAppServiceErrorDomain", error.code == 1 {
+                                Toasts.showSimpleToast(name: "k-is-disabled-toast")
+                            } else {
+                                NSApp.presentError(error)
+                            }
                         }
-                        else { assert(false) }
                     }
                 })
                 

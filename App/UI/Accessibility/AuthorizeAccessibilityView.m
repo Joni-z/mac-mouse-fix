@@ -132,6 +132,7 @@ static BOOL _restarting;
             _restarting = NO;
             _accViewController.cancelButton.enabled = YES;
             _accViewController.restartButton.enabled = YES;
+            if (error) [NSApp presentError:error];
         });
     }];
 }

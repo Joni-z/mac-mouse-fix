@@ -174,7 +174,8 @@
                     /// - This is necessary for enabling to work after updating to new version in the same place while the old helper is still running
                     /// - removeServiceWithIdentifier() also works for this, but it leads to the helper weirdly enabling twice which causes the `is-strange-helper-alert` message to be shown twice
                     ///     Update: [Sep 2025] This sounds like a bug on Apple's side that may have been fixed along with the other bugs on newer macOS versions.
-                    [self enableHelper_SM: NO];
+                    NSError *unregisterError = [self enableHelper_SM:NO];
+                    if (unregisterError) DDLogWarn("Continuing registration after helper unregister failed: %@", unregisterError);
                 
                     /// Kill non-launchd helpers
                     ///     Non-launchd helpers can only normally happen during debugging I think.
@@ -185,6 +186,7 @@
             /// Enable helper 
             ///     Do this on some global queue. Xcode complains if you do this on mainThread because it can lead to unresponsive UI.
             NSError *error = [self enableHelper_SM: enable];
+            if (!enable && error) DDLogWarn("Failed to unregister helper: %@", error);
             
             /// Call onComplete
             if (onComplete != nil) onComplete(error);
@@ -428,14 +430,7 @@ static BOOL helperIsActive_PList(void) {
                 NSLog(@"Registered Helper!");
             }
         } else {
-            BOOL success = [service unregisterAndReturnError:&error];
-            if (!success){
-                NSLog(@"Failed to UNregister Helper with error: %@", error);
-            } else {
-                NSLog(@"Unregistered Helper.");
-            }
-            
-            
+            if ([service unregisterAndReturnError:&error]) NSLog(@"Unregistered Helper.");
         }
         
         return error;
