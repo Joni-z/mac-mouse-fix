@@ -42,14 +42,16 @@ static void send(uint8_t buttons) {
     uint8_t r[8] = {3, buttons, 0, 0, 0, 0, 0, 0};
     report(reportContext, kIOReturnSuccess, mouse, kIOHIDReportTypeInput, 3, r, sizeof r);
 }
-static double at;
-static void after(int ms, dispatch_block_t b) { at += ms / 1000.0; dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(at * NSEC_PER_SEC)), dispatch_get_main_queue(), b); }
+/// A thread keeps the exact gaps. dispatch_after would bunch the steps together.
+static NSMutableArray *steps;
+static void after(int ms, dispatch_block_t b) { [steps addObject:@[@(ms), b]]; }
 static void press(NSString *what, uint8_t bits, int hold) {
     after(1200, ^{ say([@"MOUSE " stringByAppendingString:what]); send(bits); });
-    after(hold, ^{ send(0); });
+    after(hold, ^{ say(@"MOUSE released"); send(0); });
 }
 static void post(CGEventRef e) { CGEventPost(kCGHIDEventTap, e); CFRelease(e); }
 static void play(void) {
+    steps = [NSMutableArray array];
     after(5000, ^{ say(@"MOUSE starts"); send(0); });
     press(@"button 4 click", 8, 80);
     press(@"button 5 click", 16, 80);
@@ -67,6 +69,9 @@ static void play(void) {
     after(1500, ^{ say(@"MOUSE button 5 down, then disconnect"); send(16); });
     after(100, ^{ say(@"MOUSE disconnects"); removed(removedContext, kIOReturnSuccess, manager, mouse); say(report ? @"   still reading after removal" : @"   reader stopped"); });
     after(2000, ^{ say(@"MOUSE end"); });
+    [NSThread detachNewThreadWithBlock:^{
+        for (NSArray *step in steps) { usleep([step[0] intValue] * 1000); dispatch_sync(dispatch_get_main_queue(), step[1]); }
+    }];
 }
 static void registerReport(IOHIDDeviceRef d, uint8_t *buffer, CFIndex length, IOHIDReportCallback callback, void *context) {
     IOHIDDeviceRegisterInputReportCallback(d, buffer, length, callback, context);
