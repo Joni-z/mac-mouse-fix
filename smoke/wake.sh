@@ -13,7 +13,7 @@ step system; sw_vers; csrutil status; nvram boot-args 2>&1
 defaults write -g AppleLanguages '("zh-Hans-CN")'; defaults write -g AppleLocale zh_CN
 
 step install
-git clone -q --depth 1 -b build-output/ci/self-c "https://github.com/$GITHUB_REPOSITORY.git" /tmp/build && cat /tmp/build/info.txt
+git clone -q --depth 1 -b build-output/self-build "https://github.com/$GITHUB_REPOSITORY.git" /tmp/build && cat /tmp/build/info.txt
 ditto -x -k /tmp/build/app.zip /Applications
 /usr/libexec/PlistBuddy -c "Add com.apple.security.app-sandbox bool false" /tmp/app.entitlements >/dev/null
 codesign --force --deep -s - "$app/Contents/Frameworks/Sparkle.framework"
@@ -42,7 +42,7 @@ codesign --force -s - --entitlements /tmp/app.entitlements "$helper"; codesign -
 grant kTCCServiceAccessibility com.nuebling.mac-mouse-fix.helper 0; grant kTCCServiceListenEvent com.nuebling.mac-mouse-fix.helper 0; sudo pkill tccd
 open "$app"; sleep 6; osascript -e 'tell application "Mac Mouse Fix" to quit'; sleep 2
 run() {
-  step "side buttons: $1"
+  step "side buttons: $2"
   /usr/bin/python3 - "$support/config.plist" "$1" <<'P'
 import plistlib,sys
 p=sys.argv[1]; d=plistlib.load(open(p,'rb'))
@@ -56,10 +56,12 @@ P
   [ $1 = mapped ] && echo "button 4 click = key 97, button 5 click = key 98, button 5 hold = key 100, 5+drag = scroll, 4+wheel = zoom"
   : > $out/events.txt; /tmp/logger >> $out/events.txt 2>&1 & l=$!
   sleep 1; open "$app"; sleep 4; open "macmousefix:restarthelper?delay=0"; sleep 7; echo "$(date +%T) mouse reconnects" >> $out/events.txt; sudo /tmp/replug | tee -a $out/events.txt; sleep 32
-  kill $l; cp $out/events.txt $out/events-$1.txt; cat $out/events-$1.txt; state; shot 4-$1
+  kill $l; cp $out/events.txt $out/events-$2.txt; cat $out/events-$2.txt; state; shot 4-$2
   osascript -e 'tell application "Mac Mouse Fix" to quit'; sleep 2
 }
-run mapped
+run mapped reconnect
+touch /tmp/openfails
+run mapped reconnect-not-ready
 
 step "crashes and log"
 find ~/Library/Logs/DiagnosticReports /Library/Logs/DiagnosticReports -iname '*mouse*' -exec cp {} $out/ \; 2>/dev/null

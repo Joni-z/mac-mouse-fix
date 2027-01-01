@@ -71,6 +71,16 @@ static void play(void) {
         for (NSArray *step in steps) { usleep([step[0] intValue] * 1000); dispatch_sync(dispatch_get_main_queue(), step[1]); }
     }];
 }
+static int readers;
+/// With this file, the reconnected mouse refuses to open twice.
+static IOReturn openDevice(IOHIDDeviceRef d, IOOptionBits options) {
+    static int refused;
+    if (isMouse(d) && readers && !access("/tmp/openfails", F_OK) && refused < 2) { refused++; say(@"mouse not ready, open refused"); return kIOReturnNotReady; }
+    IOReturn result = IOHIDDeviceOpen(d, options);
+    if (isMouse(d)) say([NSString stringWithFormat:@"open mouse 0x%x", result]);
+    return result;
+}
+INTERPOSE(openDevice, IOHIDDeviceOpen)
 static void registerReport(IOHIDDeviceRef d, uint8_t *buffer, CFIndex length, IOHIDReportCallback callback, void *context) {
     IOHIDDeviceRegisterInputReportCallback(d, buffer, length, callback, context);
     if (!isMouse(d)) return;
@@ -79,9 +89,9 @@ static void registerReport(IOHIDDeviceRef d, uint8_t *buffer, CFIndex length, IO
     say([NSString stringWithFormat:@"mouse entry %llu", entry]);
     report = callback; if (callback) reportContext = context;
     say(callback ? @"helper reads the side buttons" : @"helper stops reading the side buttons");
-    static BOOL started; static int count; if (callback) count++;
+    static BOOL started; if (callback) readers++;
     /// With this file, wait for the mouse to reconnect before pressing anything.
-    if (callback && !started && (count > 1 || access("/tmp/reconnect", F_OK))) { started = YES; play(); }
+    if (callback && !started && (readers > 1 || access("/tmp/reconnect", F_OK))) { started = YES; play(); }
 }
 INTERPOSE(registerReport, IOHIDDeviceRegisterInputReportCallback)
 static void registerRemoval(IOHIDManagerRef m, IOHIDDeviceCallback callback, void *context) {
