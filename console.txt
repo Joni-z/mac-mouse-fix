@@ -1,0 +1,68 @@
+
+===== 10:06:25 system
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+System Integrity Protection status: disabled.
+boot-args	
+
+===== 10:06:25 install
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+Xcode 26.6
+Build version 17F113
+b4bb19665328124937ae9576456474b6dca18c57
+/Applications/Mac Mouse Fix.app/Contents/Frameworks/Sparkle.framework: replacing existing signature
+/Applications/Mac Mouse Fix.app/Contents/Library/LoginItems/Mac Mouse Fix Helper.app/Contents/Frameworks/libswift_Concurrency.dylib: replacing existing signature
+/Applications/Mac Mouse Fix.app/Contents/Frameworks/libswift_Concurrency.dylib: replacing existing signature
+/Applications/Mac Mouse Fix.app/Contents/Library/LoginItems/Mac Mouse Fix Helper.app: replacing existing signature
+/Applications/Mac Mouse Fix.app: replacing existing signature
+signature ok
+
+===== 10:06:26 tool
+/tmp/logger: replacing existing signature
+/tmp/tool: replacing existing signature
+
+===== 10:06:28 first launch
+ 1224   00:10 /Applications/Mac Mouse Fix.app/Contents/MacOS/Mac Mouse Fix
+
+===== 10:06:41 enable without permission
+ 1224   00:24 /Applications/Mac Mouse Fix.app/Contents/MacOS/Mac Mouse Fix
+ 1352   00:12 Contents/Library/LoginItems/Mac Mouse Fix Helper.app/Contents/MacOS/Mac Mouse Fix Helper
+
+===== 10:06:53 close and reopen the app while the helper waits
+36:40: execution error: “Mac Mouse Fix”遇到一个错误：用户已取消。 (-128)
+ 1224   00:36 /Applications/Mac Mouse Fix.app/Contents/MacOS/Mac Mouse Fix
+ 1352   00:24 Contents/Library/LoginItems/Mac Mouse Fix Helper.app/Contents/MacOS/Mac Mouse Fix Helper
+
+===== 10:07:05 settings
+36:40: execution error: “Mac Mouse Fix”遇到一个错误：用户已取消。 (-128)
+mapped: button 4 click = key 97, button 5 click = key 98, button 5 hold = key 100
+
+===== 10:07:09 permission given
+ 1224   00:55 /Applications/Mac Mouse Fix.app/Contents/MacOS/Mac Mouse Fix
+ 1352   00:43 Contents/Library/LoginItems/Mac Mouse Fix Helper.app/Contents/MacOS/Mac Mouse Fix Helper
+
+===== 10:07:24 side buttons with actions
+smoke/smoke.sh: line 53:  1930 Killed: 9               /tmp/tool mouse >> $out/events-mapped.txt 2>&1
+tool exit 137
+820490844.965 listening
+smoke/smoke.sh: line 53:  1921 Terminated: 15          /tmp/logger log >> $out/events-mapped.txt 2>&1
+ 1224   00:57 /Applications/Mac Mouse Fix.app/Contents/MacOS/Mac Mouse Fix
+ 1352   00:45 Contents/Library/LoginItems/Mac Mouse Fix Helper.app/Contents/MacOS/Mac Mouse Fix Helper
+
+===== 10:07:26 side buttons without actions
+smoke/smoke.sh: line 62:  2097 Killed: 9               /tmp/tool mouse >> $out/events-plain.txt 2>&1
+tool exit 137
+820490858.465 listening
+smoke/smoke.sh: line 62:  2094 Terminated: 15          /tmp/logger log >> $out/events-plain.txt 2>&1
+ 1224   01:10 /Applications/Mac Mouse Fix.app/Contents/MacOS/Mac Mouse Fix
+ 1948   00:13 Contents/Library/LoginItems/Mac Mouse Fix Helper.app/Contents/MacOS/Mac Mouse Fix Helper
+
+===== 10:07:39 crashes and log
+total 24
+drwxr-xr-x   3 runner  staff    96 Jan  1 10:07 .
+drwx------+ 31 runner  staff   992 Jan  1 10:06 ..
+-rw-r--r--   1 runner  staff  9639 Jan  1 10:07 config.plist
+     342 /tmp/out/mmf-log.txt
