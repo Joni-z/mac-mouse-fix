@@ -142,6 +142,8 @@ static BOOL _needsInputMonitoring;
     /// __Pre-check init__
     ///
     
+    /// The port may receive config and input commands before their queues exist.
+    _waitingForPermissions = YES;
     [MFMessagePort load_Manual];
     
     ///
@@ -157,8 +159,7 @@ static BOOL _needsInputMonitoring;
         ///     If there's still and old version of the helper in System Settings, the user won't be able to trust the new helper. So we remove the old helper from System Settings and add the new one again.
 
         if (@available(macOS 27.3, *)) {
-            /// KeepAlive would relaunch us immediately. Stay idle until both grants are effective.
-            _waitingForPermissions = YES;
+            /// Resetting Accessibility here could undo the first grant while we wait for the second.
         } else {
             [HelperServices launchHelperInstanceWithMessage:@"forceUpdateAccessibilitySettings"];
         }
@@ -225,6 +226,7 @@ static BOOL _needsInputMonitoring;
         [PointerFreeze load_Manual];
         
         [MenuBarItem load_Manual];
+        _waitingForPermissions = NO;
         
         /// Send 'started' message to mainApp
         /// Notes:

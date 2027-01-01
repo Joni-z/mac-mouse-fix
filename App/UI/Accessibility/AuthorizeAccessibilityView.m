@@ -105,12 +105,8 @@ AuthorizeAccessibilityView *_accViewController;
     [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:urlString]];
 }
 - (IBAction)cancelButton:(NSButton *)sender {
-    if (@available(macOS 27.3, *)) {
-        /// Reopening the app while the helper waits seeds the switch with its running state.
-        [EnabledState.shared disable];
-    } else {
-        [HelperServices enableHelperAsUserAgent:NO onComplete:nil];
-    }
+    /// Reopening the app while the helper waits seeds the switch with its running state.
+    [EnabledState.shared disable];
     [AuthorizeAccessibilityView remove];
 }
 
