@@ -237,7 +237,18 @@ static void handleDeviceMatching(void *context, IOReturn result, void *sender, I
         /// Notify
 //        [ReactiveDeviceManager.shared handleAttachedDevicesDidChange];
         [SwitchMaster.shared attachedDevicesChangedWithDevices:_attachedDevices];
-        
+
+        HiddenSideButtons *reader = newDevice.hiddenSideButtons;
+        if (reader) {
+            __weak Device *weakDevice = newDevice;
+            reader.handleReleaseOnStop = ^BOOL(NSNumber *button, CGEventRef event) {
+                Device *owner = weakDevice;
+                if (!owner) return YES; /// During deallocation, apps still need the up.
+                return [Buttons handleInputWithDevice:owner button:button downNotUp:NO event:event] == kMFEventPassThroughApproval;
+            };
+            [reader startOnRunLoop:CFRunLoopGetMain()];
+        }
+
         ///  Notify other objects
 //        [Scroll decide];
 //        [ButtonInputReceiver decide];
@@ -293,6 +304,9 @@ static void handleDeviceRemoval(void *context, IOReturn result, void *sender, IO
         
     } else {
         
+        /// Finish clicks before detaching their owner or changing the tap mask.
+        [attachedDevice.hiddenSideButtons stop];
+
         /// Remove
         [_attachedDevices removeObject:attachedDevice];
         
