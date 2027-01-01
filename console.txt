@@ -1,0 +1,314 @@
+
+===== 12:33:17 system
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+System Integrity Protection status: disabled.
+boot-args	preempt=10
+
+===== 12:33:17 install
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+Xcode 26.6
+Build version 17F113
+96efb4b33b710826ecd817ad396340e6ddf5c72f
+/Applications/Mac Mouse Fix.app/Contents/Frameworks/Sparkle.framework: replacing existing signature
+/Applications/Mac Mouse Fix.app/Contents/Library/LoginItems/Mac Mouse Fix Helper.app/Contents/Frameworks/libswift_Concurrency.dylib: replacing existing signature
+/Applications/Mac Mouse Fix.app/Contents/Frameworks/libswift_Concurrency.dylib: replacing existing signature
+signature ok
+
+===== 12:33:21 tools
+
+===== 12:34:04 SideBit 0.1.1
+  macOS reports a change
+  macOS reports a change
+  mice: [4294968001, 4294968007]
+before sleep: 0x00000000 OK
+sleep: reader closed
+  mice: [4294968001, 4294968007]
+woke up, same connection: 0x00000000 OK
+sleep: reader closed
+device AppleUserHIDDevice page 1 usage 6 entry 4294968026
+device AppleUserHIDDevice page 1 usage 2 entry 4294968007
+  open 0x0
+  reconnect 0x0
+  macOS reports a change
+  macOS reports a change
+  macOS reports a change
+  macOS reports a change
+  mice: [4294969493, 4294969499]
+woke up, mouse reconnected, try 1: 0x00000000 OK
+RESULT: works after reconnecting
+
+===== 12:34:16 SideBit 0.1.2
+  macOS reports a change
+  macOS reports a change
+  mice: [4294969493, 4294969499]
+before sleep: 0x00000000 OK
+sleep: reader closed
+  mice: [4294969493, 4294969499]
+woke up, same connection: 0x00000000 OK
+sleep: reader closed
+device AppleUserHIDDevice page 1 usage 2 entry 4294969493
+  open 0x0
+  reconnect 0x0
+  macOS reports a change
+  macOS reports a change
+  macOS reports a change
+  macOS reports a change
+  mice: [4294969549, 4294969551]
+woke up, mouse reconnected, try 1: 0x00000000 OK
+RESULT: works after reconnecting
+
+===== 12:34:27 inject
+/Applications/Mac Mouse Fix.app/Contents/Library/LoginItems/Mac Mouse Fix Helper.app: replacing existing signature
+/Applications/Mac Mouse Fix.app: replacing existing signature
+
+===== 12:34:37 side buttons: reconnect
+button 4 click = key 97, button 5 click = key 98, button 5 hold = key 100, 5+drag = scroll, 4+wheel = zoom
+device AppleUserHIDDevice page 1 usage 2 entry 4294969551
+  open 0x0
+  reconnect 0x0
+smoke/wake.sh: line 44: 29438 Terminated: 15          /tmp/logger >> $out/events.txt 2>&1
+820499679.399 listening
+820499685.185 test code loaded into the helper
+820499685.609 open mouse 0x0
+820499685.612 mouse entry 4294969551
+820499685.612 helper reads the side buttons
+820499685.613 open mouse 0x0
+820499685.615 mouse entry 4294969549
+820499685.615 helper reads the side buttons
+820499690.622 MOUSE starts
+820499691.824 MOUSE button 4 click
+820499691.836    APP event type 0 button 1 sender 4294967794
+12:34:51 mouse reconnects
+820499691.911 MOUSE released
+820499691.918    APP key down code 97
+820499691.918    APP key up code 97
+820499691.919    APP event type 0 button 1 sender 0
+820499691.982 mouse entry 4294969551
+820499691.982 helper stops reading the side buttons
+820499691.988 mouse entry 4294969549
+820499691.988 helper stops reading the side buttons
+device AppleUserHIDDevice page 1 usage 2 entry 4294969551
+  open 0x0
+  reconnect 0x0
+820499692.055 open mouse 0x0
+820499692.062 mouse entry 4294969654
+820499692.062 helper reads the side buttons
+820499692.065 open mouse 0x0
+820499692.071 mouse entry 4294969652
+820499692.071 helper reads the side buttons
+820499693.134 MOUSE button 5 click
+820499693.220 MOUSE released
+820499694.425 MOUSE button 4 click
+820499694.508 MOUSE released
+820499694.525    APP key down code 97
+820499694.525    APP key up code 97
+820499694.527    APP event type 0 button 1 sender 0
+820499695.712 MOUSE button 5 held for 700 ms
+820499695.967    APP key down code 100
+820499695.968    APP key up code 100
+820499695.968    APP event type 0 button 1 sender 0
+820499696.413 MOUSE released
+820499697.614 MOUSE buttons 4 and 5 together
+820499697.615    APP event type 0 button 1 sender 4294967794
+820499697.695 MOUSE released
+820499697.697    APP key down code 98
+820499697.697    APP key up code 98
+820499697.697    APP event type 0 button 1 sender 0
+820499698.897 MOUSE button 5 held while the pointer moves
+820499698.912    APP move/drag type 5 sender 0
+820499698.992    APP event type 22 button 1 sender 0
+820499698.992    APP event type 29 button 1 sender 0
+820499699.006    APP event type 22 button 1 sender 0
+820499699.006    APP event type 29 button 1 sender 0
+820499699.028    APP event type 22 button 1 sender 0
+820499699.029    APP event type 29 button 1 sender 0
+820499699.060    APP event type 22 button 1 sender 0
+820499699.060    APP event type 29 button 1 sender 0
+820499699.107    APP event type 22 button 1 sender 0
+820499699.108    APP event type 29 button 1 sender 0
+820499699.131    APP event type 22 button 1 sender 0
+820499699.131    APP event type 29 button 1 sender 0
+820499699.164    APP event type 22 button 1 sender 0
+820499699.164    APP event type 29 button 1 sender 0
+820499699.175    APP move/drag type 5 sender 0
+820499699.208    APP event type 22 button 1 sender 0
+820499699.208    APP event type 29 button 1 sender 0
+820499699.248    APP event type 22 button 1 sender 0
+820499699.248    APP event type 29 button 1 sender 0
+820499699.284    APP event type 22 button 1 sender 0
+820499699.284    APP event type 29 button 1 sender 0
+820499699.319    APP event type 22 button 1 sender 0
+820499699.319    APP event type 29 button 1 sender 0
+820499699.354    APP event type 22 button 1 sender 0
+820499699.354    APP event type 29 button 1 sender 0
+820499699.386    APP event type 22 button 1 sender 0
+820499699.419    APP event type 22 button 1 sender 0
+820499699.452    APP event type 22 button 1 sender 0
+820499699.485    APP event type 22 button 1 sender 0
+820499699.485    APP event type 22 button 1 sender 0
+820499699.485    APP event type 29 button 1 sender 0
+820499699.485    APP event type 22 button 1 sender 0
+820499699.486    APP event type 29 button 1 sender 0
+820499700.557 MOUSE button 4 held while the wheel turns
+820499700.655    APP event type 29 button 1 sender 0
+820499700.681    APP event type 29 button 1 sender 0
+820499700.714    APP event type 29 button 1 sender 0
+820499700.748    APP event type 29 button 1 sender 0
+820499700.781    APP event type 29 button 1 sender 0
+820499700.813    APP event type 29 button 1 sender 0
+820499700.848    APP event type 29 button 1 sender 0
+820499700.879    APP event type 29 button 1 sender 0
+820499700.912    APP event type 29 button 1 sender 0
+820499700.945    APP event type 29 button 1 sender 0
+820499700.978    APP event type 29 button 1 sender 0
+820499701.012    APP event type 29 button 1 sender 0
+820499701.045    APP event type 29 button 1 sender 0
+820499701.077    APP event type 29 button 1 sender 0
+820499701.110    APP event type 29 button 1 sender 0
+820499701.144    APP event type 29 button 1 sender 0
+820499702.428 MOUSE button 5 down, then disconnect
+820499702.529 MOUSE disconnects
+820499702.529 mouse entry 4294969652
+820499702.529 helper stops reading the side buttons
+820499702.530    APP key down code 98
+820499702.530    APP key up code 98
+820499702.531    APP event type 0 button 1 sender 0
+820499702.531    reader stopped
+820499704.532 MOUSE end
+29476   00:44 /Applications/Mac Mouse Fix.app/Contents/MacOS/Mac Mouse Fix
+29747   00:39 Contents/Library/LoginItems/Mac Mouse Fix Helper.app/Contents/MacOS/Mac Mouse Fix Helper
+
+===== 12:35:27 side buttons: reconnect-not-ready
+button 4 click = key 97, button 5 click = key 98, button 5 hold = key 100, 5+drag = scroll, 4+wheel = zoom
+device AppleUserHIDDevice page 1 usage 6 entry 4294969648
+device AppleUserHIDDevice page 1 usage 2 entry 4294969652
+  open 0x0
+  reconnect 0x0
+smoke/wake.sh: line 44: 30613 Terminated: 15          /tmp/logger >> $out/events.txt 2>&1
+820499727.475 listening
+820499732.848 test code loaded into the helper
+820499733.139 open mouse 0x0
+820499733.141 mouse entry 4294969654
+820499733.142 helper reads the side buttons
+820499733.142 mouse not ready, open refused
+820499734.147 mouse not ready, open refused
+820499736.148 open mouse 0x0
+820499736.148 mouse entry 4294969652
+820499736.148 helper reads the side buttons
+12:35:39 mouse reconnects
+820499739.893 mouse entry 4294969652
+820499739.893 helper stops reading the side buttons
+820499739.894 mouse entry 4294969654
+820499739.894 helper stops reading the side buttons
+820499739.966 open mouse 0x0
+820499739.973 mouse entry 4294969719
+820499739.973 helper reads the side buttons
+820499739.974 open mouse 0x0
+820499739.976 mouse entry 4294969725
+820499739.977 helper reads the side buttons
+device AppleUserHIDDevice page 1 usage 6 entry 4294969648
+device AppleUserHIDDevice page 1 usage 2 entry 4294969652
+  open 0x0
+  reconnect 0x0
+820499741.150 MOUSE starts
+820499742.351 MOUSE button 4 click
+820499742.356    APP event type 0 button 1 sender 4294967794
+820499742.436 MOUSE released
+820499742.438    APP key down code 97
+820499742.438    APP key up code 97
+820499742.438    APP event type 0 button 1 sender 0
+820499743.640 MOUSE button 5 click
+820499743.724 MOUSE released
+820499743.725    APP key down code 98
+820499743.726    APP key up code 98
+820499743.726    APP event type 0 button 1 sender 0
+820499744.925 MOUSE button 4 click
+820499745.007 MOUSE released
+820499745.009    APP key down code 97
+820499745.009    APP key up code 97
+820499745.009    APP event type 0 button 1 sender 0
+820499746.209 MOUSE button 5 held for 700 ms
+820499746.465    APP key down code 100
+820499746.465    APP key up code 100
+820499746.465    APP event type 0 button 1 sender 0
+820499746.911 MOUSE released
+820499748.114 MOUSE buttons 4 and 5 together
+820499748.116    APP event type 0 button 1 sender 4294967794
+820499748.198 MOUSE released
+820499748.200    APP key down code 98
+820499748.201    APP key up code 98
+820499748.201    APP event type 0 button 1 sender 0
+820499749.400 MOUSE button 5 held while the pointer moves
+820499749.415    APP move/drag type 5 sender 0
+820499749.488    APP event type 22 button 1 sender 0
+820499749.489    APP event type 29 button 1 sender 0
+820499749.520    APP event type 22 button 1 sender 0
+820499749.520    APP event type 29 button 1 sender 0
+820499749.554    APP event type 22 button 1 sender 0
+820499749.554    APP event type 29 button 1 sender 0
+820499749.587    APP event type 22 button 1 sender 0
+820499749.587    APP event type 29 button 1 sender 0
+820499749.621    APP event type 22 button 1 sender 0
+820499749.621    APP event type 29 button 1 sender 0
+820499749.653    APP event type 22 button 1 sender 0
+820499749.654    APP event type 29 button 1 sender 0
+820499749.680    APP move/drag type 5 sender 0
+820499749.687    APP event type 22 button 1 sender 0
+820499749.687    APP event type 29 button 1 sender 0
+820499749.722    APP event type 22 button 1 sender 0
+820499749.722    APP event type 29 button 1 sender 0
+820499749.754    APP event type 22 button 1 sender 0
+820499749.754    APP event type 29 button 1 sender 0
+820499749.787    APP event type 22 button 1 sender 0
+820499749.788    APP event type 29 button 1 sender 0
+820499749.820    APP event type 22 button 1 sender 0
+820499749.820    APP event type 29 button 1 sender 0
+820499749.854    APP event type 22 button 1 sender 0
+820499749.854    APP event type 29 button 1 sender 0
+820499749.890    APP event type 22 button 1 sender 0
+820499749.921    APP event type 22 button 1 sender 0
+820499749.954    APP event type 22 button 1 sender 0
+820499749.987    APP event type 22 button 1 sender 0
+820499749.987    APP event type 22 button 1 sender 0
+820499749.987    APP event type 29 button 1 sender 0
+820499749.987    APP event type 22 button 1 sender 0
+820499749.988    APP event type 29 button 1 sender 0
+820499751.055 MOUSE button 4 held while the wheel turns
+820499751.173    APP event type 29 button 1 sender 0
+820499751.198    APP event type 29 button 1 sender 0
+820499751.231    APP event type 29 button 1 sender 0
+820499751.266    APP event type 29 button 1 sender 0
+820499751.299    APP event type 29 button 1 sender 0
+820499751.332    APP event type 29 button 1 sender 0
+820499751.366    APP event type 29 button 1 sender 0
+820499751.399    APP event type 29 button 1 sender 0
+820499751.433    APP event type 29 button 1 sender 0
+820499751.467    APP event type 29 button 1 sender 0
+820499751.500    APP event type 29 button 1 sender 0
+820499751.534    APP event type 29 button 1 sender 0
+820499751.568    APP event type 29 button 1 sender 0
+820499751.601    APP event type 29 button 1 sender 0
+820499751.634    APP event type 29 button 1 sender 0
+820499751.668    APP event type 29 button 1 sender 0
+820499752.927 MOUSE button 5 down, then disconnect
+820499753.029 MOUSE disconnects
+820499753.029 mouse entry 4294969725
+820499753.029 helper stops reading the side buttons
+820499753.030    APP key down code 98
+820499753.030    APP key up code 98
+820499753.031    APP event type 0 button 1 sender 0
+820499753.031    reader stopped
+820499755.033 MOUSE end
+30619   00:44 /Applications/Mac Mouse Fix.app/Contents/MacOS/Mac Mouse Fix
+30883   00:40 Contents/Library/LoginItems/Mac Mouse Fix Helper.app/Contents/MacOS/Mac Mouse Fix Helper
+
+===== 12:36:14 crashes and log
+total 24
+drwxr-xr-x   3 runner  staff    96 Jan  1 12:36 .
+drwxr-xr-x  30 runner  staff   960 Jan  1 12:34 ..
+-rw-r--r--   1 runner  staff  9279 Jan  1 12:36 config.plist
+     400 /tmp/out/mmf-log.txt

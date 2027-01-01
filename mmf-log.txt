@@ -1,0 +1,400 @@
+        BY,
+        VE,
+        LK,
+        SY,
+        ZW
+    )
+}
+caller: licenseStateFromOverrides()
+2027-01-01 12:34:45.833 I  Mac Mouse Fix Helper[29747:12fa1] GetLicenseState.get(): <MFLicenseState> {
+    isLicensed: 1
+    freshness: 1
+    licenseTypeInfo: <MFLicenseTypeInfoFreeCountry> {regionCode: CN}
+}
+caller: checkAndReact(triggeredByUser:)
+2027-01-01 12:34:45.833 I  Mac Mouse Fix[29476:12d52] _loadAndRepair: configVersion matches (24) We can keep using the existing config...
+2027-01-01 12:34:45.836 I  Mac Mouse Fix Helper[29747:12fa1] Wrote config to file.
+2027-01-01 12:34:45.836 I  Mac Mouse Fix Helper[29747:12fa1] Sending message: configFileChanged with payload: (null) from bundle: <private> via message port
+2027-01-01 12:34:45.836 I  Mac Mouse Fix[29476:12d52] Received Message: <private> with payload: (null)
+2027-01-01 12:34:45.837 I  Mac Mouse Fix Helper[29747:12fa1] GetLicenseConfig.get(): <MFLicenseConfig> {
+    freshness: 1
+    maxActivations: 25
+    trialDays: 30
+    price: 299
+    payLink: https://noahnuebling.gumroad.com/l/mmfinappusd
+    quickPayLink: https://noahnuebling.gumroad.com/l/mmfinappusd
+    altPayLink: <Todo: Add paddle pay link>
+    altQuickPayLink: <Todo: Add paddle quick pay link>
+    altPayLinkCountries: (
+    )
+    freeCountries: (
+        CN,
+        RU,
+        IN,
+        AZ,
+        TR,
+        IR,
+        MM,
+        NP,
+        LB,
+        EG,
+        BY,
+        VE,
+        LK,
+        SY,
+        ZW
+    )
+}
+caller: licenseStateFromOverrides()
+2027-01-01 12:34:45.837 I  Mac Mouse Fix Helper[29747:12fa1] GetLicenseState.get(): <MFLicenseState> {
+    isLicensed: 1
+    freshness: 1
+    licenseTypeInfo: <MFLicenseTypeInfoFreeCountry> {regionCode: CN}
+}
+caller: init()
+2027-01-01 12:34:45.837 I  Mac Mouse Fix[29476:12d52] _loadAndRepair: configVersion matches (24) We can keep using the existing config...
+2027-01-01 12:34:51.287 Df Mac Mouse Fix Helper[29747:12fa1] (HIDAnalytics) HIDAnalytics Set Value Send event com.apple.iokituser.hid.iohidpostevent
+2027-01-01 12:34:51.287 Df Mac Mouse Fix Helper[29747:12fa1] (HIDAnalytics) HIDAnalytics Unregister Send event com.apple.iokituser.hid.iohidpostevent
+2027-01-01 12:34:51.450 I  Mac Mouse Fix Helper[29747:12fa1] Attached device was removed:
+<private>
+2027-01-01 12:34:51.450 Df Mac Mouse Fix Helper[29747:12fa1] (HIDAnalytics) HIDAnalytics Unregister Send event com.apple.hid.queueUsage
+2027-01-01 12:34:51.452 I  Mac Mouse Fix Helper[29747:12fa1] Attached device was removed:
+<private>
+2027-01-01 12:34:51.482 A  Mac Mouse Fix[29476:12d52] (CoreFoundation) Loading Preferences From User CFPrefsD
+2027-01-01 12:34:51.514 A  Mac Mouse Fix Helper[29747:12fa1] (TCC) TCCAccessRequest() IPC
+2027-01-01 12:34:51.525 I  Mac Mouse Fix Helper[29747:12fa1] New device added to attached devices:
+<private>
+2027-01-01 12:34:51.526 A  Mac Mouse Fix Helper[29747:12fa1] (TCC) TCCAccessRequest() IPC
+2027-01-01 12:34:51.534 I  Mac Mouse Fix Helper[29747:12fa1] New device added to attached devices:
+<private>
+2027-01-01 12:34:53.890 Df Mac Mouse Fix Helper[29747:12fa1] (HIDAnalytics) HIDAnalytics Unregister Send event com.apple.hid.queueUsage
+2027-01-01 12:34:58.849 I  Mac Mouse Fix Helper[29747:12fb1] PointerFreeze eventTap disabled by user input.
+2027-01-01 12:34:58.900 A  Mac Mouse Fix Helper[29747:12fa3] (CoreSpotlight) end-index-batch
+2027-01-01 12:34:58.900 A  Mac Mouse Fix Helper[29747:12fa3] (CoreSpotlight) index-items
+2027-01-01 12:35:01.994 I  Mac Mouse Fix Helper[29747:12fa1] Attached device was removed:
+<private>
+2027-01-01 12:35:24.713 I  Mac Mouse Fix[29476:12d52] Mac Mouse Fix should terminate
+2027-01-01 12:35:24.713 I  Mac Mouse Fix[29476:12d52] UNInstalling CoolSFSymbols font at <private> for scope: 3
+2027-01-01 12:35:24.745 I  Mac Mouse Fix[29476:12d52] CoolSFSymbols font UNregistration callback: errors:  done: 1
+2027-01-01 12:35:24.753 I  Mac Mouse Fix[29476:12d52] Wrote config to file.
+2027-01-01 12:35:24.754 I  Mac Mouse Fix[29476:12d52] Sending message: configFileChanged with payload: (null) from bundle: <private> via message port
+2027-01-01 12:35:24.754 I  Mac Mouse Fix Helper[29747:12fa1] Received Message: <private> with payload: (null)
+2027-01-01 12:35:24.767 I  Mac Mouse Fix Helper[29747:12fa1] Remote MessagePort invalidated in Helper
+2027-01-01 12:35:28.071 A  Mac Mouse Fix[30619:138af] (libsystem_info.dylib) Retrieve User by ID
+2027-01-01 12:35:28.077 I  Mac Mouse Fix[30619:138af] Installing CoolSFSymbols font at <private> for scope: 3 fontDescriptor: <private>
+2027-01-01 12:35:28.089 I  Mac Mouse Fix[30619:138af] CoolSFSymbols font UNregistration callback: errors: <private> done: 1
+2027-01-01 12:35:28.120 A  Mac Mouse Fix[30619:138af] (CoreServicesInternal) CFURLCreateBookmarkData
+2027-01-01 12:35:28.121 A  Mac Mouse Fix[30619:138af] (CoreFoundation) Loading Preferences From System CFPrefsD
+2027-01-01 12:35:28.164 I  Mac Mouse Fix[30619:138af] CoolSFSymbols font registration callback: errors:  done: 1
+2027-01-01 12:35:28.167 A  Mac Mouse Fix[30619:138b4] (CoreFoundation) Loading Preferences From User CFPrefsD
+2027-01-01 12:35:28.172 A  Mac Mouse Fix[30619:138af] (TCC) TCCAccessRequest() IPC
+2027-01-01 12:35:28.212 Df Mac Mouse Fix[30619:138af] (libMobileGestalt.dylib) No persisted cache on this platform.
+2027-01-01 12:35:28.213 Df Mac Mouse Fix[30619:138af] (libMobileGestalt.dylib) Failed to copy the SysCfgDict MG key with error: 0
+2027-01-01 12:35:28.226 A  Mac Mouse Fix[30619:138b5] (RunningBoardServices) didChangeInheritances
+2027-01-01 12:35:28.255 I  Mac Mouse Fix[30619:138af] Main App starting up...
+2027-01-01 12:35:28.255 I  Mac Mouse Fix[30619:138af] Mac Mouse Fix is translocated: 0
+2027-01-01 12:35:28.255 I  Mac Mouse Fix[30619:138af] Initializing MessagePort...
+2027-01-01 12:35:28.255 I  Mac Mouse Fix[30619:138af] Created localPort: <private>
+2027-01-01 12:35:28.258 I  Mac Mouse Fix[30619:138af] _loadAndRepair: configVersion matches (24) We can keep using the existing config...
+2027-01-01 12:35:28.259 A  Mac Mouse Fix[30619:138af] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2027-01-01 12:35:28.298 A  Mac Mouse Fix[30619:138b5] (AppIntents) appintents:register process
+2027-01-01 12:35:28.300 A  Mac Mouse Fix[30619:138b4] (RunningBoardServices) didChangeInheritances
+2027-01-01 12:35:28.304 A  Mac Mouse Fix[30619:138b4] (AppIntents) appintents:register process
+2027-01-01 12:35:28.307 A  Mac Mouse Fix[30619:138b5] (AppIntents) appintents:register process
+2027-01-01 12:35:28.309 A  Mac Mouse Fix[30619:138b4] (AppIntents) appintents:register process
+2027-01-01 12:35:28.318 A  Mac Mouse Fix[30619:138af] (CoreFoundation) Loading Preferences From User CFPrefsD
+2027-01-01 12:35:28.319 A  Mac Mouse Fix[30619:138af] (CoreFoundation) Loading Preferences From User CFPrefsD
+2027-01-01 12:35:28.347 A  Mac Mouse Fix[30619:138b4] (CoreSpotlight) delete-domains
+2027-01-01 12:35:28.347 Df Mac Mouse Fix[30619:138b6] (CoreSpotlight) sConnectionName: com.apple.spotlight.IndexAgent
+2027-01-01 12:35:28.347 Df Mac Mouse Fix[30619:138b6] (CoreSpotlight) Start service name com.apple.spotlight.IndexAgent
+2027-01-01 12:35:28.368 I  Mac Mouse Fix[30619:138af] Sending message: getBundleVersion with payload: (null) from bundle: <private> via message port
+2027-01-01 12:35:28.369 I  Mac Mouse Fix Helper[29747:12fa1] Received Message: <private> with payload: (null)
+2027-01-01 12:35:28.555 I  Mac Mouse Fix[30619:138af] _loadAndRepair: configVersion matches (24) We can keep using the existing config...
+2027-01-01 12:35:28.556 I  Mac Mouse Fix[30619:138af] DEBUG - buttonSequence1: (null), buttonSequence2: <private>, iterMax: 0
+2027-01-01 12:35:28.556 I  Mac Mouse Fix[30619:138af] DEBUG - buttonSequence1: (null), buttonSequence2: <private>, iterMax: 0
+2027-01-01 12:35:28.556 I  Mac Mouse Fix[30619:138af] DEBUG - buttonSequence1: (null), buttonSequence2: (null), iterMax: 0
+2027-01-01 12:35:28.595 A  Mac Mouse Fix[30619:138af] (libsystem_trace.dylib) Activity for state dumps
+2027-01-01 12:35:28.604 A  Mac Mouse Fix[30619:138af] (libsystem_trace.dylib) Activity for state dumps
+2027-01-01 12:35:28.615 A  Mac Mouse Fix[30619:138af] (libsystem_trace.dylib) Activity for state dumps
+2027-01-01 12:35:28.627 A  Mac Mouse Fix[30619:138af] (libsystem_trace.dylib) Activity for state dumps
+2027-01-01 12:35:28.645 A  Mac Mouse Fix[30619:138af] (libsystem_trace.dylib) Activity for state dumps
+2027-01-01 12:35:28.767 I  Mac Mouse Fix[30619:138af] GetLicenseState.get_Preliminary(): <MFLicenseState> {
+    isLicensed: 0
+    freshness: 3
+    licenseTypeInfo: <MFLicenseTypeInfoNotLicensed> {}
+}
+caller: checkLicenseAndTrial_Preliminary()
+2027-01-01 12:35:28.769 I  Mac Mouse Fix[30619:138af] GetLicenseConfig.get_Preliminary(): <MFLicenseConfig> {
+    freshness: 2
+    maxActivations: 25
+    trialDays: 30
+    price: 299
+    payLink: https://noahnuebling.gumroad.com/l/mmfinappusd
+    quickPayLink: https://noahnuebling.gumroad.com/l/mmfinappusd
+    altPayLink: <Todo: Add paddle pay link>
+    altQuickPayLink: <Todo: Add paddle quick pay link>
+    altPayLinkCountries: (
+    )
+    freeCountries: (
+        CN,
+        RU,
+        IN,
+        AZ,
+        TR,
+        IR,
+        MM,
+        NP,
+        LB,
+        EG,
+        BY,
+        VE,
+        LK,
+        SY,
+        ZW
+    )
+}
+caller: checkLicenseAndTrial_Preliminary()
+2027-01-01 12:35:28.769 A  Mac Mouse Fix[30619:138af] (Security) SecItemUpdate
+2027-01-01 12:35:28.769 A  Mac Mouse Fix[30619:138af] (Security) SecItemUpdate_ios
+2027-01-01 12:35:28.812 A  Mac Mouse Fix[30619:138af] (libsystem_info.dylib) Membership API: translate identifier
+2027-01-01 12:35:28.820 I  Mac Mouse Fix[30619:138af] Sending message: <private> with payload: (null) from bundle: <private> via message port
+2027-01-01 12:35:28.821 I  Mac Mouse Fix Helper[29747:12fa1] Received Message: <private> with payload: (null)
+2027-01-01 12:35:28.876 A  Mac Mouse Fix[30619:138b6] (CoreSpotlight) end-index-batch
+2027-01-01 12:35:28.877 A  Mac Mouse Fix[30619:138b6] (CoreSpotlight) index-items
+2027-01-01 12:35:28.880 I  Mac Mouse Fix[30619:138af] Removing AuthorizeAccessibilityView
+2027-01-01 12:35:28.886 I  Mac Mouse Fix[30619:138af] Sending message: getBundleVersion with payload: (null) from bundle: <private> via message port
+2027-01-01 12:35:28.886 I  Mac Mouse Fix Helper[29747:12fa1] Received Message: <private> with payload: (null)
+2027-01-01 12:35:28.940 Df Mac Mouse Fix[30619:138af] (libMobileGestalt.dylib) couldn't load support library
+2027-01-01 12:35:28.940 Df Mac Mouse Fix[30619:138af] (libMobileGestalt.dylib) called dummy function!
+2027-01-01 12:35:28.940 Df Mac Mouse Fix[30619:138af] (libMobileGestalt.dylib) Could not retrieve region info
+2027-01-01 12:35:28.940 Df Mac Mouse Fix[30619:138af] (libMobileGestalt.dylib) called dummy function!
+2027-01-01 12:35:28.941 Df Mac Mouse Fix[30619:138af] (libMobileGestalt.dylib) Could not retrieve region info
+2027-01-01 12:35:28.943 A  Mac Mouse Fix[30619:138af] (CoreFoundation) Loading Preferences From User CFPrefsD
+2027-01-01 12:35:28.964 A  Mac Mouse Fix[30619:138af] (CoreFoundation) Loading Preferences From System CFPrefsD
+2027-01-01 12:35:28.976 I  Mac Mouse Fix[30619:138af] Mac Mouse Fix finished launching
+2027-01-01 12:35:28.978 I  Mac Mouse Fix[30619:138af] Wrote config to file.
+2027-01-01 12:35:28.978 I  Mac Mouse Fix[30619:138af] Sending message: configFileChanged with payload: (null) from bundle: <private> via message port
+2027-01-01 12:35:28.978 I  Mac Mouse Fix Helper[29747:12fa1] Received Message: <private> with payload: (null)
+2027-01-01 12:35:29.055 A  Mac Mouse Fix[30619:138b5] (RunningBoardServices) didChangeInheritances
+2027-01-01 12:35:29.175 A  Mac Mouse Fix[30619:138b4] (CoreSpotlight) end-index-batch
+2027-01-01 12:35:29.175 A  Mac Mouse Fix[30619:138b4] (CoreSpotlight) index-items
+2027-01-01 12:35:32.159 F  Mac Mouse Fix[30619:138b4] Failed to delete launchd.plist file. This might be because the file doesn't exist. If the file still exists at "<private>" the helper might be re-enabled on startup.
+2027-01-01 12:35:32.159 A  Mac Mouse Fix[30619:138b4] (libsystem_trace.dylib) Activity for state dumps
+2027-01-01 12:35:32.159 I  Mac Mouse Fix[30619:138b4] Removing prefpane launchd plist
+2027-01-01 12:35:32.159 I  Mac Mouse Fix[30619:138b4] Removing service mouse.fix.helper from launchd
+2027-01-01 12:35:32.202 Df Mac Mouse Fix Helper[29747:13ae0] UNIXSignals.m: Did clean up. About to exit.
+2027-01-01 12:35:32.202 Df Mac Mouse Fix[30619:138b4] Unregistered Helper.
+2027-01-01 12:35:32.203 F  Mac Mouse Fix[30619:138b4] Failed to delete launchd.plist file. This might be because the file doesn't exist. If the file still exists at "<private>" the helper might be re-enabled on startup.
+2027-01-01 12:35:32.203 A  Mac Mouse Fix[30619:138b4] (libsystem_trace.dylib) Activity for state dumps
+2027-01-01 12:35:32.203 I  Mac Mouse Fix[30619:138b4] Removing prefpane launchd plist
+2027-01-01 12:35:32.203 I  Mac Mouse Fix[30619:138b4] Removing service mouse.fix.helper from launchd
+2027-01-01 12:35:32.208 I  Mac Mouse Fix[30619:138af] Remote MessagePort invalidated in MainApp
+2027-01-01 12:35:32.251 Df Mac Mouse Fix[30619:138b4] Unregistered Helper.
+2027-01-01 12:35:32.251 I  Mac Mouse Fix[30619:138b4] Terminating other Helper instances
+2027-01-01 12:35:32.251 I  Mac Mouse Fix[30619:138b4] 0 other running Helper instances found
+2027-01-01 12:35:32.277 Df Mac Mouse Fix[30619:138b4] Registered Helper!
+2027-01-01 12:35:32.309 A  Mac Mouse Fix Helper[30883:13aee] (libsystem_info.dylib) Retrieve User by ID
+2027-01-01 12:35:32.313 I  Mac Mouse Fix Helper[30883:13aee] Accessibility Check - Mac Mosue Fix begins logging excessively
+2027-01-01 12:35:32.313 I  Mac Mouse Fix Helper[30883:13aee] Accessibility Check - Running a Non-Debug build. Asserts are disabled.
+2027-01-01 12:35:32.313 I  Mac Mouse Fix Helper[30883:13aee] Initializing MessagePort...
+2027-01-01 12:35:32.314 I  Mac Mouse Fix Helper[30883:13aee] Created localPort: <private>
+2027-01-01 12:35:32.314 A  Mac Mouse Fix Helper[30883:13aee] (TCC) TCCAccessRequest() IPC
+2027-01-01 12:35:32.325 I  Mac Mouse Fix Helper[30883:13aee] Accessibility Check - Helper started with accessibility permissions at: URL <private>
+2027-01-01 12:35:32.325 A  Mac Mouse Fix Helper[30883:13aee] (TCC) TCCAccessRequest() IPC
+2027-01-01 12:35:32.328 Df Mac Mouse Fix Helper[30883:13aee] (SkyLight) server port 0x00003d07, session port 0x00003c13
+2027-01-01 12:35:32.339 A  Mac Mouse Fix Helper[30883:13aee] (TCC) TCCAccessRequest() IPC
+2027-01-01 12:35:32.353 A  Mac Mouse Fix Helper[30883:13aee] (TCC) TCCAccessRequest() IPC
+2027-01-01 12:35:32.417 Df Mac Mouse Fix Helper[30883:13aee] (libMobileGestalt.dylib) No persisted cache on this platform.
+2027-01-01 12:35:32.418 Df Mac Mouse Fix Helper[30883:13aee] (libMobileGestalt.dylib) Failed to copy the SysCfgDict MG key with error: 0
+2027-01-01 12:35:32.433 A  Mac Mouse Fix Helper[30883:13af3] (RunningBoardServices) didChangeInheritances
+2027-01-01 12:35:32.447 A  Mac Mouse Fix Helper[30883:13af0] (AppIntents) appintents:register process
+2027-01-01 12:35:32.452 A  Mac Mouse Fix Helper[30883:13aef] (AppIntents) appintents:register process
+2027-01-01 12:35:32.454 A  Mac Mouse Fix Helper[30883:13af0] (AppIntents) appintents:register process
+2027-01-01 12:35:32.456 A  Mac Mouse Fix Helper[30883:13aef] (AppIntents) appintents:register process
+2027-01-01 12:35:32.456 A  Mac Mouse Fix Helper[30883:13aee] (CoreFoundation) Loading Preferences From User CFPrefsD
+2027-01-01 12:35:32.456 A  Mac Mouse Fix Helper[30883:13aee] (CoreFoundation) Loading Preferences From User CFPrefsD
+2027-01-01 12:35:32.513 A  Mac Mouse Fix Helper[30883:13af0] (RunningBoardServices) didChangeInheritances
+2027-01-01 12:35:32.521 A  Mac Mouse Fix Helper[30883:13aee] (libsystem_info.dylib) Membership API: translate identifier
+2027-01-01 12:35:32.532 I  Mac Mouse Fix Helper[30883:13af2] PointerFreeze eventTap disabled by user input.
+2027-01-01 12:35:32.541 A  Mac Mouse Fix Helper[30883:13aee] (libsystem_trace.dylib) Activity for state dumps
+2027-01-01 12:35:32.541 Sd Mac Mouse Fix Helper[30883:0] (2A196BA1-24D2-3FB9-BC42-E432A2FD511A) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    devices =     (
+        4294969654,
+        4294969652
+    );
+    isOpen = 0;
+    openOptions = 0;
+}
+2027-01-01 12:35:32.545 A  Mac Mouse Fix Helper[30883:13aef] (CoreSpotlight) delete-domains
+2027-01-01 12:35:32.545 Df Mac Mouse Fix Helper[30883:13aef] (CoreSpotlight) sConnectionName: com.apple.spotlight.IndexAgent
+2027-01-01 12:35:32.545 Df Mac Mouse Fix Helper[30883:13aef] (CoreSpotlight) Start service name com.apple.spotlight.IndexAgent
+2027-01-01 12:35:32.553 A  Mac Mouse Fix Helper[30883:13af0] (RunningBoardServices) didChangeInheritances
+2027-01-01 12:35:32.572 I  Mac Mouse Fix Helper[30883:13aee] Sending message: helperEnabled with payload: <private> from bundle: <private> via message port
+2027-01-01 12:35:32.572 I  Mac Mouse Fix[30619:138af] Received Message: <private> with payload: <private>
+2027-01-01 12:35:32.574 I  Mac Mouse Fix Helper[30883:13aee] Set file monitoring to: /Applications App location accoring to NSWorkspace: <private>
+2027-01-01 12:35:32.574 I  Mac Mouse Fix[30619:138af] Removing AuthorizeAccessibilityView
+2027-01-01 12:35:32.578 A  Mac Mouse Fix Helper[30883:13af3] (CoreFoundation) Loading Preferences From User CFPrefsD
+2027-01-01 12:35:32.588 A  Mac Mouse Fix Helper[30883:13aee] (CoreFoundation) Loading Preferences From User CFPrefsD
+2027-01-01 12:35:32.589 A  Mac Mouse Fix Helper[30883:13aee] (CoreFoundation) Loading Preferences From System CFPrefsD
+2027-01-01 12:35:32.602 A  Mac Mouse Fix Helper[30883:13aee] (TCC) TCCAccessRequest() IPC
+2027-01-01 12:35:32.604 Df Mac Mouse Fix Helper[30883:13af0] (HIDAnalytics) HIDAnalytics Timer Send event com.apple.hid.queueUsage
+2027-01-01 12:35:32.605 I  Mac Mouse Fix Helper[30883:13aee] New device added to attached devices:
+<private>
+2027-01-01 12:35:32.605 F  Mac Mouse Fix Helper[30883:13aee] Error opening device. Code: e00002d8
+2027-01-01 12:35:32.605 A  Mac Mouse Fix Helper[30883:13aee] (libsystem_trace.dylib) Activity for state dumps
+2027-01-01 12:35:32.605 A  Mac Mouse Fix Helper[30883:13aee] (TCC) TCCAccessRequest() IPC
+2027-01-01 12:35:32.606 I  Mac Mouse Fix Helper[30883:13aee] New device added to attached devices:
+<private>
+2027-01-01 12:35:32.638 A  Mac Mouse Fix Helper[30883:13aee] (Security) SecItemUpdate
+2027-01-01 12:35:32.638 A  Mac Mouse Fix Helper[30883:13aee] (Security) SecItemUpdate_ios
+2027-01-01 12:35:32.642 I  Mac Mouse Fix Helper[30883:13aee] Wrote config to file.
+2027-01-01 12:35:32.642 I  Mac Mouse Fix Helper[30883:13aee] Sending message: configFileChanged with payload: (null) from bundle: <private> via message port
+2027-01-01 12:35:32.642 I  Mac Mouse Fix[30619:138af] Received Message: <private> with payload: (null)
+2027-01-01 12:35:32.643 I  Mac Mouse Fix Helper[30883:13aee] GetLicenseState: No license key was found in the secureStorage.
+(This is now just a log message. Would formerly return NSError with code kMFLicenseErrorCodeKeyNotFound)
+2027-01-01 12:35:32.643 I  Mac Mouse Fix Helper[30883:13aee] GetLicenseConfig: Downloading MFLicenseConfig from the server.
+2027-01-01 12:35:32.644 I  Mac Mouse Fix[30619:138af] _loadAndRepair: configVersion matches (24) We can keep using the existing config...
+2027-01-01 12:35:32.646 I  Mac Mouse Fix Helper[30883:13aee] Wrote config to file.
+2027-01-01 12:35:32.646 I  Mac Mouse Fix Helper[30883:13aee] Sending message: configFileChanged with payload: (null) from bundle: <private> via message port
+2027-01-01 12:35:32.646 I  Mac Mouse Fix[30619:138af] Received Message: <private> with payload: (null)
+2027-01-01 12:35:32.647 I  Mac Mouse Fix Helper[30883:13aee] GetLicenseState: No license key was found in the secureStorage.
+(This is now just a log message. Would formerly return NSError with code kMFLicenseErrorCodeKeyNotFound)
+2027-01-01 12:35:32.647 I  Mac Mouse Fix Helper[30883:13aee] GetLicenseConfig: Downloading MFLicenseConfig from the server.
+2027-01-01 12:35:32.647 Sd Mac Mouse Fix Helper[30883:0] (E618D025-5817-3377-984D-DA92213B1A78) com.apple.appkit:StatusBar
+{
+    0 =     {
+        activeState = 1;
+        appearance = NSAppearanceNameAqua;
+        autosaveName = MMFMenuBarItem;
+        auxiliaryViews =         {
+            NSStatusItemView = "A645F5C1-57DB-473B-BCE3-FB75E7A584E2-Aux[1]-NSStatusItemView";
+        };
+        class = NSSceneStatusItem;
+        isVisible = 0;
+        sceneIdentifier = "A645F5C1-57DB-473B-BCE3-FB75E7A584E2";
+        windowNumber = 100000000;
+        windowWidth = 36;
+    };
+}
+2027-01-01 12:35:32.648 I  Mac Mouse Fix[30619:138af] _loadAndRepair: configVersion matches (24) We can keep using the existing config...
+2027-01-01 12:35:32.655 A  Mac Mouse Fix Helper[30883:13af4] (CoreFoundation) Loading Preferences From User CFPrefsD
+2027-01-01 12:35:32.779 A  Mac Mouse Fix Helper[30883:13af0] (CoreSpotlight) end-index-batch
+2027-01-01 12:35:32.779 A  Mac Mouse Fix Helper[30883:13af0] (CoreSpotlight) index-items
+2027-01-01 12:35:32.780 A  Mac Mouse Fix Helper[30883:13af0] (Security) SecKeyCopyPublicBytes
+2027-01-01 12:35:32.781 A  Mac Mouse Fix Helper[30883:13af4] (Security) SecTrustEvaluateIfNecessaryFastAsync
+2027-01-01 12:35:32.786 A  Mac Mouse Fix Helper[30883:13af4] (Security) SecTrustEvaluateIfNecessaryFastAsync
+2027-01-01 12:35:32.790 A  Mac Mouse Fix Helper[30883:13af0] (Security) SecKeyCopyPublicBytes
+2027-01-01 12:35:32.790 A  Mac Mouse Fix Helper[30883:13af4] (Security) SecTrustReportNetworkingAnalytics
+2027-01-01 12:35:32.791 A  Mac Mouse Fix Helper[30883:13af0] (Security) SecKeyCopyPublicBytes
+2027-01-01 12:35:32.798 A  Mac Mouse Fix Helper[30883:13af3] (libsystem_info.dylib) Retrieve Group by ID
+2027-01-01 12:35:32.802 I  Mac Mouse Fix Helper[30883:13aee] Wrote config to file.
+2027-01-01 12:35:32.802 I  Mac Mouse Fix Helper[30883:13aee] Sending message: configFileChanged with payload: (null) from bundle: <private> via message port
+2027-01-01 12:35:32.802 I  Mac Mouse Fix[30619:138af] Received Message: <private> with payload: (null)
+2027-01-01 12:35:32.803 I  Mac Mouse Fix Helper[30883:13aee] GetLicenseConfig.get(): <MFLicenseConfig> {
+    freshness: 1
+    maxActivations: 25
+    trialDays: 30
+    price: 299
+    payLink: https://noahnuebling.gumroad.com/l/mmfinappusd
+    quickPayLink: https://noahnuebling.gumroad.com/l/mmfinappusd
+    altPayLink: <Todo: Add paddle pay link>
+    altQuickPayLink: <Todo: Add paddle quick pay link>
+    altPayLinkCountries: (
+    )
+    freeCountries: (
+        CN,
+        RU,
+        IN,
+        AZ,
+        TR,
+        IR,
+        MM,
+        NP,
+        LB,
+        EG,
+        BY,
+        VE,
+        LK,
+        SY,
+        ZW
+    )
+}
+caller: licenseStateFromOverrides()
+2027-01-01 12:35:32.803 I  Mac Mouse Fix Helper[30883:13aee] GetLicenseState.get(): <MFLicenseState> {
+    isLicensed: 1
+    freshness: 1
+    licenseTypeInfo: <MFLicenseTypeInfoFreeCountry> {regionCode: CN}
+}
+caller: checkAndReact(triggeredByUser:)
+2027-01-01 12:35:32.804 I  Mac Mouse Fix[30619:138af] _loadAndRepair: configVersion matches (24) We can keep using the existing config...
+2027-01-01 12:35:32.805 I  Mac Mouse Fix Helper[30883:13aee] Wrote config to file.
+2027-01-01 12:35:32.805 I  Mac Mouse Fix Helper[30883:13aee] Sending message: configFileChanged with payload: (null) from bundle: <private> via message port
+2027-01-01 12:35:32.805 I  Mac Mouse Fix[30619:138af] Received Message: <private> with payload: (null)
+2027-01-01 12:35:32.805 I  Mac Mouse Fix Helper[30883:13aee] GetLicenseConfig.get(): <MFLicenseConfig> {
+    freshness: 1
+    maxActivations: 25
+    trialDays: 30
+    price: 299
+    payLink: https://noahnuebling.gumroad.com/l/mmfinappusd
+    quickPayLink: https://noahnuebling.gumroad.com/l/mmfinappusd
+    altPayLink: <Todo: Add paddle pay link>
+    altQuickPayLink: <Todo: Add paddle quick pay link>
+    altPayLinkCountries: (
+    )
+    freeCountries: (
+        CN,
+        RU,
+        IN,
+        AZ,
+        TR,
+        IR,
+        MM,
+        NP,
+        LB,
+        EG,
+        BY,
+        VE,
+        LK,
+        SY,
+        ZW
+    )
+}
+caller: licenseStateFromOverrides()
+2027-01-01 12:35:32.805 I  Mac Mouse Fix Helper[30883:13aee] GetLicenseState.get(): <MFLicenseState> {
+    isLicensed: 1
+    freshness: 1
+    licenseTypeInfo: <MFLicenseTypeInfoFreeCountry> {regionCode: CN}
+}
+caller: init()
+2027-01-01 12:35:32.806 I  Mac Mouse Fix[30619:138af] _loadAndRepair: configVersion matches (24) We can keep using the existing config...
+2027-01-01 12:35:39.357 I  Mac Mouse Fix Helper[30883:13aee] Attached device was removed:
+<private>
+2027-01-01 12:35:39.357 Df Mac Mouse Fix Helper[30883:13aee] (HIDAnalytics) HIDAnalytics Unregister Send event com.apple.hid.queueUsage
+2027-01-01 12:35:39.358 I  Mac Mouse Fix Helper[30883:13aee] Attached device was removed:
+<private>
+2027-01-01 12:35:39.358 Df Mac Mouse Fix Helper[30883:13aee] (HIDAnalytics) HIDAnalytics Unregister Send event com.apple.hid.queueUsage
+2027-01-01 12:35:39.407 A  Mac Mouse Fix Helper[30883:13aee] (TCC) TCCAccessRequest() IPC
+2027-01-01 12:35:39.436 I  Mac Mouse Fix Helper[30883:13aee] New device added to attached devices:
+<private>
+2027-01-01 12:35:39.436 A  Mac Mouse Fix Helper[30883:13aee] (TCC) TCCAccessRequest() IPC
+2027-01-01 12:35:39.440 I  Mac Mouse Fix Helper[30883:13aee] New device added to attached devices:
+<private>
+2027-01-01 12:35:41.815 Df Mac Mouse Fix Helper[30883:13aee] (HIDAnalytics) HIDAnalytics Set Value Send event com.apple.iokituser.hid.iohidpostevent
+2027-01-01 12:35:41.815 Df Mac Mouse Fix Helper[30883:13aee] (HIDAnalytics) HIDAnalytics Unregister Send event com.apple.iokituser.hid.iohidpostevent
+2027-01-01 12:35:41.949 A  Mac Mouse Fix[30619:138af] (CoreFoundation) Loading Preferences From User CFPrefsD
+2027-01-01 12:35:49.351 I  Mac Mouse Fix Helper[30883:13af2] PointerFreeze eventTap disabled by user input.
+2027-01-01 12:35:49.399 A  Mac Mouse Fix Helper[30883:13af4] (CoreSpotlight) end-index-batch
+2027-01-01 12:35:49.399 A  Mac Mouse Fix Helper[30883:13af4] (CoreSpotlight) index-items
+2027-01-01 12:35:52.494 I  Mac Mouse Fix Helper[30883:13aee] Attached device was removed:
+<private>
+2027-01-01 12:36:11.999 I  Mac Mouse Fix[30619:138af] Mac Mouse Fix should terminate
+2027-01-01 12:36:11.999 I  Mac Mouse Fix[30619:138af] UNInstalling CoolSFSymbols font at <private> for scope: 3
+2027-01-01 12:36:12.020 I  Mac Mouse Fix[30619:138af] CoolSFSymbols font UNregistration callback: errors:  done: 1
+2027-01-01 12:36:12.029 I  Mac Mouse Fix[30619:138af] Wrote config to file.
+2027-01-01 12:36:12.029 I  Mac Mouse Fix[30619:138af] Sending message: configFileChanged with payload: (null) from bundle: <private> via message port
+2027-01-01 12:36:12.030 I  Mac Mouse Fix Helper[30883:13aee] Received Message: <private> with payload: (null)
+2027-01-01 12:36:12.044 I  Mac Mouse Fix Helper[30883:13aee] Remote MessagePort invalidated in Helper

@@ -1,0 +1,108 @@
+820499679.399 listening
+820499685.185 test code loaded into the helper
+820499685.609 open mouse 0x0
+820499685.612 mouse entry 4294969551
+820499685.612 helper reads the side buttons
+820499685.613 open mouse 0x0
+820499685.615 mouse entry 4294969549
+820499685.615 helper reads the side buttons
+820499690.622 MOUSE starts
+820499691.824 MOUSE button 4 click
+820499691.836    APP event type 0 button 1 sender 4294967794
+12:34:51 mouse reconnects
+820499691.911 MOUSE released
+820499691.918    APP key down code 97
+820499691.918    APP key up code 97
+820499691.919    APP event type 0 button 1 sender 0
+820499691.982 mouse entry 4294969551
+820499691.982 helper stops reading the side buttons
+820499691.988 mouse entry 4294969549
+820499691.988 helper stops reading the side buttons
+device AppleUserHIDDevice page 1 usage 2 entry 4294969551
+  open 0x0
+  reconnect 0x0
+820499692.055 open mouse 0x0
+820499692.062 mouse entry 4294969654
+820499692.062 helper reads the side buttons
+820499692.065 open mouse 0x0
+820499692.071 mouse entry 4294969652
+820499692.071 helper reads the side buttons
+820499693.134 MOUSE button 5 click
+820499693.220 MOUSE released
+820499694.425 MOUSE button 4 click
+820499694.508 MOUSE released
+820499694.525    APP key down code 97
+820499694.525    APP key up code 97
+820499694.527    APP event type 0 button 1 sender 0
+820499695.712 MOUSE button 5 held for 700 ms
+820499695.967    APP key down code 100
+820499695.968    APP key up code 100
+820499695.968    APP event type 0 button 1 sender 0
+820499696.413 MOUSE released
+820499697.614 MOUSE buttons 4 and 5 together
+820499697.615    APP event type 0 button 1 sender 4294967794
+820499697.695 MOUSE released
+820499697.697    APP key down code 98
+820499697.697    APP key up code 98
+820499697.697    APP event type 0 button 1 sender 0
+820499698.897 MOUSE button 5 held while the pointer moves
+820499698.912    APP move/drag type 5 sender 0
+820499698.992    APP event type 22 button 1 sender 0
+820499698.992    APP event type 29 button 1 sender 0
+820499699.006    APP event type 22 button 1 sender 0
+820499699.006    APP event type 29 button 1 sender 0
+820499699.028    APP event type 22 button 1 sender 0
+820499699.029    APP event type 29 button 1 sender 0
+820499699.060    APP event type 22 button 1 sender 0
+820499699.060    APP event type 29 button 1 sender 0
+820499699.107    APP event type 22 button 1 sender 0
+820499699.108    APP event type 29 button 1 sender 0
+820499699.131    APP event type 22 button 1 sender 0
+820499699.131    APP event type 29 button 1 sender 0
+820499699.164    APP event type 22 button 1 sender 0
+820499699.164    APP event type 29 button 1 sender 0
+820499699.175    APP move/drag type 5 sender 0
+820499699.208    APP event type 22 button 1 sender 0
+820499699.208    APP event type 29 button 1 sender 0
+820499699.248    APP event type 22 button 1 sender 0
+820499699.248    APP event type 29 button 1 sender 0
+820499699.284    APP event type 22 button 1 sender 0
+820499699.284    APP event type 29 button 1 sender 0
+820499699.319    APP event type 22 button 1 sender 0
+820499699.319    APP event type 29 button 1 sender 0
+820499699.354    APP event type 22 button 1 sender 0
+820499699.354    APP event type 29 button 1 sender 0
+820499699.386    APP event type 22 button 1 sender 0
+820499699.419    APP event type 22 button 1 sender 0
+820499699.452    APP event type 22 button 1 sender 0
+820499699.485    APP event type 22 button 1 sender 0
+820499699.485    APP event type 22 button 1 sender 0
+820499699.485    APP event type 29 button 1 sender 0
+820499699.485    APP event type 22 button 1 sender 0
+820499699.486    APP event type 29 button 1 sender 0
+820499700.557 MOUSE button 4 held while the wheel turns
+820499700.655    APP event type 29 button 1 sender 0
+820499700.681    APP event type 29 button 1 sender 0
+820499700.714    APP event type 29 button 1 sender 0
+820499700.748    APP event type 29 button 1 sender 0
+820499700.781    APP event type 29 button 1 sender 0
+820499700.813    APP event type 29 button 1 sender 0
+820499700.848    APP event type 29 button 1 sender 0
+820499700.879    APP event type 29 button 1 sender 0
+820499700.912    APP event type 29 button 1 sender 0
+820499700.945    APP event type 29 button 1 sender 0
+820499700.978    APP event type 29 button 1 sender 0
+820499701.012    APP event type 29 button 1 sender 0
+820499701.045    APP event type 29 button 1 sender 0
+820499701.077    APP event type 29 button 1 sender 0
+820499701.110    APP event type 29 button 1 sender 0
+820499701.144    APP event type 29 button 1 sender 0
+820499702.428 MOUSE button 5 down, then disconnect
+820499702.529 MOUSE disconnects
+820499702.529 mouse entry 4294969652
+820499702.529 helper stops reading the side buttons
+820499702.530    APP key down code 98
+820499702.530    APP key up code 98
+820499702.531    APP event type 0 button 1 sender 0
+820499702.531    reader stopped
+820499704.532 MOUSE end
