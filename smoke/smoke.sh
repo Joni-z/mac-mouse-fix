@@ -21,45 +21,43 @@ find "$app" -name '*.dylib' -exec codesign --force -s - {} \;
 codesign --force -s - --entitlements /tmp/app.entitlements "$helper"; codesign --force -s - --entitlements /tmp/app.entitlements "$app"
 codesign --verify --deep --strict "$app" && echo signature ok
 
-step tool
-clang -fobjc-arc -framework Foundation -framework CoreGraphics -framework ApplicationServices -framework IOKit -o /tmp/tool $here/tool.m
-/usr/libexec/PlistBuddy -c "Add com.apple.developer.hid.virtual.device bool true" -c "Add com.apple.hid.manager.user-access-device bool true" /tmp/tool.entitlements >/dev/null
-cp /tmp/tool /tmp/logger; codesign --force -s - /tmp/logger; codesign --force -s - --entitlements /tmp/tool.entitlements /tmp/tool
+step tools
+archs="-arch arm64 -arch x86_64"
+clang $archs -fobjc-arc -framework Foundation -framework CoreGraphics -framework IOKit -o /tmp/logger $here/tool.m
+clang $archs -dynamiclib -fobjc-arc -framework Foundation -framework CoreGraphics -framework IOKit -o /tmp/fake.dylib $here/fake.m
+codesign --force -s - /tmp/logger; codesign --force -s - /tmp/fake.dylib
 for s in kTCCServiceAccessibility kTCCServiceListenEvent kTCCServicePostEvent; do grant $s /tmp/logger 1; grant $s /private/tmp/logger 1; done
 
 step "first launch"; open "$app"; sleep 10; state; shot 1-first-launch
 
 step "enable without permission"; open "macmousefix:restarthelper?delay=0"; sleep 12; state; shot 2-waiting-for-permission
 
-step "close and reopen the app while the helper waits"
-osascript -e 'tell application "Mac Mouse Fix" to quit'; sleep 3; open "$app"; sleep 8; state; shot 3-reopened
+step "permission given"; grant kTCCServiceAccessibility com.nuebling.mac-mouse-fix.helper 0; grant kTCCServiceListenEvent com.nuebling.mac-mouse-fix.helper 0
+sudo pkill tccd; open "macmousefix:restarthelper?delay=0"; sleep 12; state; shot 3-permission-given
 
-step "settings"
-osascript -e 'tell application "Mac Mouse Fix" to quit'; sleep 2
-/usr/bin/python3 - "$support/config.plist" <<'P'
+step "switch to a helper with the simulated mouse"
+osascript -e 'tell application "Mac Mouse Fix" to quit'; sleep 2; launchctl bootout "gui/$(id -u)/com.nuebling.mac-mouse-fix.helper"; sleep 2; state
+for n in sm_launchd default_launchd; do find "$app" -name "$n.plist" -exec /usr/libexec/PlistBuddy -c "Add EnvironmentVariables dict" -c "Add EnvironmentVariables:DYLD_INSERT_LIBRARIES string /tmp/fake.dylib" {} \; ; done
+codesign --force -s - --entitlements /tmp/app.entitlements "$helper"; codesign --force -s - --entitlements /tmp/app.entitlements "$app"
+run() {
+  step "side buttons: $1"
+  /usr/bin/python3 - "$support/config.plist" "$1" <<'P'
 import plistlib,sys
 p=sys.argv[1]; d=plistlib.load(open(p,'rb'))
 def r(b,dur,key): return {'trigger':{'button':b,'duration':dur,'level':1},'modifiers':{},'effect':{'type':'keyboardShortcut','keycode':key,'flags':0}}
-d['Remaps']=[r(4,'click',97),r(5,'click',98),r(5,'hold',100)]
+def m(b,trigger,effect): return {'trigger':trigger,'modifiers':{'buttonModifiers':[{'button':b,'level':1}]},'effect':effect}
+mapped=[r(4,'click',97),r(5,'click',98),r(5,'hold',100),m(5,'dragTrigger',{'modifiedDragType':'twoFingerSwipe'}),m(4,'scrollTrigger',{'modifiedScrollEffectModification':'zoom'})]
+d['Remaps']=mapped if sys.argv[2]=='mapped' else []
 d['State']['remapsAreInitialized']=True
-plistlib.dump(d,open(p,'wb')); print('mapped: button 4 click = key 97, button 5 click = key 98, button 5 hold = key 100')
+plistlib.dump(d,open(p,'wb'))
 P
-
-step "permission given"; grant kTCCServiceAccessibility com.nuebling.mac-mouse-fix.helper 0; grant kTCCServiceListenEvent com.nuebling.mac-mouse-fix.helper 0
-sudo pkill tccd; sleep 15; state; shot 4-permission-given
-
-step "side buttons with actions"
-/tmp/logger log >> $out/events-mapped.txt 2>&1 & l=$!
-sleep 1; /tmp/tool mouse >> $out/events-mapped.txt 2>&1; echo "tool exit $?"; kill $l; cat $out/events-mapped.txt; state
-
-step "side buttons without actions"
-/usr/bin/python3 - "$support/config.plist" <<'P'
-import plistlib,sys
-p=sys.argv[1]; d=plistlib.load(open(p,'rb')); d['Remaps']=[]; plistlib.dump(d,open(p,'wb'))
-P
-open "macmousefix:restarthelper?delay=0"; sleep 12
-/tmp/logger log >> $out/events-plain.txt 2>&1 & l=$!
-sleep 1; /tmp/tool mouse >> $out/events-plain.txt 2>&1; echo "tool exit $?"; kill $l; cat $out/events-plain.txt; state; shot 5-end
+  [ $1 = mapped ] && echo "button 4 click = key 97, button 5 click = key 98, button 5 hold = key 100, 5+drag = scroll, 4+wheel = zoom"
+  : > $out/events.txt; /tmp/logger >> $out/events.txt 2>&1 & l=$!
+  sleep 1; open "$app"; sleep 4; open "macmousefix:restarthelper?delay=0"; sleep 32
+  kill $l; cp $out/events.txt $out/events-$1.txt; cat $out/events-$1.txt; state; shot 4-$1
+  osascript -e 'tell application "Mac Mouse Fix" to quit'; sleep 2
+}
+run mapped; run plain
 
 step "crashes and log"
 find ~/Library/Logs/DiagnosticReports /Library/Logs/DiagnosticReports -iname '*mouse*' -exec cp {} $out/ \; 2>/dev/null
