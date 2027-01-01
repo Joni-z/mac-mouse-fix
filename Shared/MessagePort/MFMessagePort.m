@@ -236,6 +236,9 @@ static CFDataRef _Nullable didReceiveMessage(CFMessagePortRef port, SInt32 messa
             BOOL isTrusted = ![AccessibilityCheck isWaitingForPermissions] && [AccessibilityCheck checkAccessibilityAndUpdateSystemSettings];
             response = @(isTrusted);
         }
+        xxx(@"getBundleVersion") {
+            response = @(Locator.bundleVersion);
+        }
         else if ([AccessibilityCheck isWaitingForPermissions]) {
             /// Config updates and input commands require the post-permission queues and taps.
             return NULL;
@@ -273,9 +276,6 @@ static CFDataRef _Nullable didReceiveMessage(CFMessagePortRef port, SInt32 messa
             /// We can't just pass over the CGEvent from the mainApp because the senderID isn't stored when serializing CGEvents
             uint64_t senderID = [(NSNumber *)payload unsignedIntegerValue];
             [HelperState.shared updateActiveDeviceWithEventSenderID:senderID];
-        }
-        xxx(@"getBundleVersion") {
-            response = @(Locator.bundleVersion);
         }
         else {
             DDLogInfo("Unknown message received: %@", message);
