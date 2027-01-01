@@ -250,6 +250,10 @@
 #pragma mark Restart Helper
 
 + (void)restartHelperWithDelay:(double)delay {
+    [self restartHelperWithDelay:delay onComplete:nil];
+}
+
++ (void)restartHelperWithDelay:(double)delay onComplete:(void (^ _Nullable)(NSError * _Nullable error))onComplete {
     
     /// Specify the`delay` between closing and restarting the helper
     
@@ -263,7 +267,7 @@
         [self enableHelperAsUserAgent:NO onComplete:^(NSError * _Nullable error) {
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                 
-                [self enableHelperAsUserAgent:YES onComplete:nil];
+                [self enableHelperAsUserAgent:YES onComplete:onComplete];
             });
         }];
         

@@ -17,6 +17,7 @@
 #import "Utility_App.h"
 #import "ToastController.h"
 #import "MFMessagePort.h"
+#import "HelperServices.h"
 //#import "CaptureToasts.h" 
 #import "Mac_Mouse_Fix-Swift.h"
 #import "Localization.h"
@@ -27,12 +28,16 @@
 @property (weak) IBOutlet NSTextField *permissionTitle;
 @property (weak) IBOutlet NSTextField *permissionHint;
 @property (weak) IBOutlet NSTextField *permissionStep;
+@property (weak) IBOutlet NSButton *cancelButton;
+@property (weak) IBOutlet NSLayoutConstraint *cancelButtonCenter;
+@property (weak) NSButton *restartButton;
 
 @end
 
 @implementation AuthorizeAccessibilityView
 
 AuthorizeAccessibilityView *_accViewController;
+static BOOL _restarting;
 
 + (void)load {
 //    [self performSelector:@selector(addAccViewToWindow) withObject:NULL afterDelay:0.5];
@@ -67,18 +72,22 @@ AuthorizeAccessibilityView *_accViewController;
     [super viewDidLoad];
     
     if (@available(macOS 27.3, *)) {
-        NSString *localization = NSBundle.mainBundle.preferredLocalizations.firstObject;
-        if ([localization hasPrefix:@"zh"]) {
-            self.permissionTitle.stringValue = @"为 Mac Mouse Fix Helper 授权";
-            self.permissionHint.stringValue = @"在“系统与App保护覆盖”中打开“控制整台Mac和所有App”。\n若旧授权无效，请移除旧条目，点“取消”后重新启用。";
-            self.openSettingsLink.stringValue = @"打开“系统设置” > “隐私与安全”";
-            self.permissionStep.stringValue = @"确认“允许系统与App保护覆盖”，再开启“输入监控”。";
-        } else {
-            self.permissionTitle.stringValue = @"Grant access to Mac Mouse Fix Helper";
-            self.permissionHint.stringValue = @"System & App Protection Override → Override System Protections\nIf an old entry is still on, remove it, click Cancel and try again.";
-            self.openSettingsLink.stringValue = @"Open System Settings › Privacy & Security";
-            self.permissionStep.stringValue = @"Confirm, then enable Input Monitoring.";
-        }
+        BOOL chinese = [NSBundle.mainBundle.preferredLocalizations.firstObject hasPrefix:@"zh"];
+        self.permissionTitle.stringValue = chinese ? @"为 Mac Mouse Fix Helper 授权" : @"Grant access to Mac Mouse Fix Helper";
+        self.openSettingsLink.stringValue = chinese ? @"打开“系统设置” > “隐私与安全”" : @"Open System Settings › Privacy & Security";
+
+        NSButton *restart = [NSButton buttonWithTitle:chinese ? @"已授权，重新启动助手" : @"I've allowed it, restart the helper"
+                                              target:self action:@selector(restartHelper:)];
+        restart.translatesAutoresizingMaskIntoConstraints = NO;
+        [self.view addSubview:restart];
+        self.restartButton = restart;
+        self.cancelButton.enabled = restart.enabled = !_restarting;
+        self.cancelButtonCenter.active = NO;
+        [NSLayoutConstraint activateConstraints:@[
+            [self.cancelButton.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:30],
+            [restart.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-30],
+            [restart.centerYAnchor constraintEqualToAnchor:self.cancelButton.centerYAnchor],
+        ]];
     } else if (@available(macOS 13.0, *)) { } else {
         self.openSettingsLink.stringValue = MFLocalizedString(
             @"accessibility.settings-link.pre-ventura",
@@ -89,6 +98,42 @@ AuthorizeAccessibilityView *_accViewController;
             "Background info: 'System Preferences' were renamed to 'System Settings' in macOS Ventura. The translation for Ventura and later is defined by 46z-Nd-nh4.title and other entries in AuthorizeAccessibilityView. This here is the string for earlier versions."
         );
     }
+}
+
+- (void)updatePermissionStep {
+    NSNumber *needsMonitoring = (NSNumber *)[MFMessagePort sendMessage:@"needsInputMonitoring" withPayload:nil waitForReply:YES];
+    BOOL chinese = [NSBundle.mainBundle.preferredLocalizations.firstObject hasPrefix:@"zh"];
+    if (needsMonitoring.boolValue) {
+        self.permissionHint.stringValue = chinese
+            ? @"已允许助手控制整台 Mac。\n还需在“输入监控”中允许助手读取鼠标按键。"
+            : @"System protections override is enabled.\nAllow the helper to read mouse buttons in Input Monitoring.";
+        self.permissionStep.stringValue = chinese ? @"在“输入监控”中打开 Mac Mouse Fix Helper。" : @"Enable Mac Mouse Fix Helper in Input Monitoring.";
+    } else {
+        self.permissionHint.stringValue = chinese
+            ? @"在“系统与App保护覆盖”中点“＋”，从“最近请求”中选助手。\n打开“控制整台Mac和所有App”。"
+            : @"In System & App Protection Override, click + and select the helper.\nChoose Override System Protections.";
+        self.permissionStep.stringValue = chinese ? @"点“允许系统与App保护覆盖”，再开启“输入监控”。" : @"Confirm, then enable Input Monitoring.";
+    }
+}
+
+- (void)restartHelper:(NSButton *)sender {
+    [AuthorizeAccessibilityView restartHelperAfterGrantWithDelay:0];
+}
+
++ (void)restartHelperAfterGrantWithDelay:(double)delay {
+    /// Both the helper's poll and the user can request the same restart on the main thread.
+    if (_restarting) return;
+    NSTimeInterval doubleClickInterval = NSEvent.doubleClickInterval;
+    _restarting = YES;
+    _accViewController.cancelButton.enabled = NO;
+    _accViewController.restartButton.enabled = NO;
+    [HelperServices restartHelperWithDelay:delay onComplete:^(NSError *error) {
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(doubleClickInterval * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            _restarting = NO;
+            _accViewController.cancelButton.enabled = YES;
+            _accViewController.restartButton.enabled = YES;
+        });
+    }];
 }
 
 - (IBAction)AuthorizeButton:(NSButton *)sender {
@@ -105,6 +150,7 @@ AuthorizeAccessibilityView *_accViewController;
     [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:urlString]];
 }
 - (IBAction)cancelButton:(NSButton *)sender {
+    if (_restarting) return;
     /// Reopening the app while the helper waits seeds the switch with its running state.
     [EnabledState.shared disable];
     [AuthorizeAccessibilityView remove];
@@ -122,6 +168,11 @@ AuthorizeAccessibilityView *_accViewController;
         
         if (_accViewController == nil) {
             _accViewController = [[AuthorizeAccessibilityView alloc] initWithNibName:@"AuthorizeAccessibilityView" bundle:[NSBundle bundleForClass:[self class]]];
+        }
+        if (@available(macOS 27.3, *)) {
+            /// A fresh helper can still be missing one grant while this sheet is already open.
+            [_accViewController loadViewIfNeeded];
+            [_accViewController updatePermissionStep];
         }
         if ([MainAppState.shared.tabViewController.presentedViewControllers containsObject:_accViewController]) return;
         [MainAppState.shared.tabViewController presentViewControllerAsSheet:_accViewController];

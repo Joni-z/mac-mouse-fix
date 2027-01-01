@@ -12,6 +12,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AuthorizeAccessibilityView : NSViewController
++ (void)restartHelperAfterGrantWithDelay:(double)delay;
 + (void)add;
 + (void)remove;
 @end    

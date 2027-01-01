@@ -128,7 +128,7 @@
     } else if ([path isEqual:@"restarthelper"]) {
         
         NSString *delay = queryItems[@"delay"];
-        [HelperServices restartHelperWithDelay:delay.doubleValue];
+        [AuthorizeAccessibilityView restartHelperAfterGrantWithDelay:delay.doubleValue];
         
     } else {
         DDLogWarn("Received URL with unknown path: %@", address);

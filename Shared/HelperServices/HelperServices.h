@@ -21,6 +21,7 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)killAllHelpers;
 
 + (void)restartHelperWithDelay:(double)delay;
++ (void)restartHelperWithDelay:(double)delay onComplete:(void (^ _Nullable)(NSError * _Nullable error))onComplete;
 + (NSDate *)possibleRestartTime;
 
 //BOOL buildNumberMatchesMainApp(NSString *buildNumber);

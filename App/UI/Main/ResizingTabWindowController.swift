@@ -54,7 +54,8 @@ class ResizingTabWindowController: NSWindowController, NSWindowDelegate {
     // MARK: Accessibility view
     
     func windowDidBecomeMain(_ notification: Notification) {
-        let accessibilityEnabled = (MFMessagePort.sendMessage("checkAccessibility", withPayload: nil, waitForReply: true) as? NSNumber)?.boolValue ?? true
+        /// A restarting helper has no message port yet. Keep the current sheet until it answers.
+        guard let accessibilityEnabled = (MFMessagePort.sendMessage("checkAccessibility", withPayload: nil, waitForReply: true) as? NSNumber)?.boolValue else { return }
         
         if accessibilityEnabled {
             AuthorizeAccessibilityView.remove()
