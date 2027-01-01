@@ -16,6 +16,7 @@
 #import "SharedUtility.h"
 #import "MFMessagePort.h"
 #import "Logging.h"
+#import "Mac_Mouse_Fix_Helper-Swift.h"
 
 @implementation FileMonitor
 
@@ -141,8 +142,9 @@ void removeResidue(void) {
     /// Log
     DDLogInfo("Removing Mac Mouse Fix resdiue");
     
-    /// Delete Application Support Folder
-    [NSFileManager.defaultManager trashItemAtURL:Locator.MFApplicationSupportFolderURL resultingItemURL:nil error:nil];
+    /// Preserve local licence and trial storage across reinstalls, just like the keychain item.
+    NSURL *residue = SecureStorage.hasLocalStorage ? Locator.configURL : Locator.MFApplicationSupportFolderURL;
+    [NSFileManager.defaultManager trashItemAtURL:residue resultingItemURL:nil error:nil];
     
     /// Delete launchd plist
     [NSFileManager.defaultManager trashItemAtURL:Locator.launchdPlistURL resultingItemURL:nil error:nil];

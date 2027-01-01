@@ -13,6 +13,7 @@
 /// - vs storing in config.plist, this has the advantage that the keychain is synced to all the users devices.
 /// - It also isn't automatically deleted on uninstall by apps like AppCleaner by FreeMacSoft. This makes it a little more annoying to reset the trial period.
 /// - Special entitlements on the mainApp and Helper let both access the same keychain item.
+/// - Without the entitlement, the app and helper share a private local plist instead. It does not sync.
 /// - See the great Apple documentation for more info:
 ///     - https://developer.apple.com/documentation/security/keychain_services/keychain_items?language=objc
 
@@ -34,6 +35,7 @@
 /// TODO: Implement cleanup function. See Notes in NSDictionary+Additions.m for details.
 
 import Foundation
+import Security
 
 @objc class SecureStorage: NSObject {
     
@@ -45,49 +47,107 @@ import Foundation
     
     @objc static func getAll() -> NSDictionary? {
         do {
-            let dict = try readDict()
-            return dict
-        } catch {
-            return nil
-        }
-    }
-    
-    /// Surface
-    
-    @objc static func get(_ keyPath: String) -> Any? {
-        
-        do {
-            let dict = try readDict()
-            return dict.object(forCoolKeyPath: keyPath)
-            
-        } catch {
-            return nil
-        }
-    }
-    
-    @objc static func set(_ keyPath: String, value: Any?) {
-        
-        do {
-            let dict = try readDict().mutableCopy() as! NSMutableDictionary
-            dict.setObject((value as! NSObject?), forCoolKeyPath: keyPath)
-            
-            try replaceDict(dict)
-        
-        } catch KeychainError.itemNotFound {
-            
+            return try readDict()
+        } catch KeychainError.unhandledError(status: errSecMissingEntitlement) {
             do {
-                try createItem(dict: [:])
-                set(keyPath, value: value)
-                
+                return try LocalStorage.read()
             } catch {
-                assert(false)
+                DDLogError("SecureStorage: failed to read local storage")
+                return nil
             }
-            
+        } catch {
+            return nil
+        }
+    }
+
+    /// Surface
+
+    @objc static func get(_ keyPath: String) -> Any? {
+        return getAll()?.object(forCoolKeyPath: keyPath)
+    }
+
+    @objc static func set(_ keyPath: String, value: Any?) {
+        let update = { (dict: NSMutableDictionary) in
+            dict.setObject((value as! NSObject?), forCoolKeyPath: keyPath)
+        }
+        do {
+            let dict: NSMutableDictionary
+            do {
+                dict = try readDict().mutableCopy() as! NSMutableDictionary
+            } catch KeychainError.itemNotFound {
+                try createItem(dict: [:])
+                dict = try readDict().mutableCopy() as! NSMutableDictionary
+            }
+            update(dict)
+            try replaceDict(dict)
+        } catch KeychainError.unhandledError(status: errSecMissingEntitlement) {
+            do {
+                try LocalStorage.update(update)
+            } catch {
+                DDLogError("SecureStorage: failed to write local storage")
+            }
         } catch {
             assert(false)
         }
     }
-    
+
+    @objc static var hasLocalStorage: Bool {
+        return FileManager.default.fileExists(atPath: LocalStorage.file.path)
+    }
+
+    private enum LocalStorage {
+
+        static let directory = Locator.mfApplicationSupportFolderURL()
+        static let file = directory.appendingPathComponent("secure-storage.plist")
+
+        static func read() throws -> NSDictionary {
+            /// Only a genuinely missing file starts a fresh installation.
+            var info = stat()
+            guard lstat(file.path, &info) == 0 else {
+                if errno == ENOENT { return [:] }
+                throw CocoaError(.fileReadUnknown)
+            }
+            guard (info.st_mode & S_IFMT) == S_IFREG else { throw CocoaError(.fileReadUnknown) }
+
+            /// Never unarchive arbitrary objects from a user-writable file.
+            let data = try Data(contentsOf: file)
+            guard let dict = try PropertyListSerialization.propertyList(from: data, format: nil) as? NSDictionary,
+                  dict["License"] == nil || dict["License"] is NSDictionary else {
+                throw CocoaError(.fileReadCorruptFile)
+            }
+            if let license = dict["License"] as? NSDictionary, let trial = license["trial"], !(trial is NSDictionary) {
+                throw CocoaError(.fileReadCorruptFile)
+            }
+            return dict
+        }
+
+        static func update(_ change: (NSMutableDictionary) -> Void) throws {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            /// Serialize the entire read-modify-write across both processes. The file inode changes on rename.
+            let lock = open(directory.path, O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW)
+            guard lock >= 0 else { throw CocoaError(.fileReadUnknown) }
+            defer { close(lock) }
+            guard flock(lock, LOCK_EX) == 0 else { throw CocoaError(.fileLocking) }
+
+            let dict = try read().mutableCopy() as! NSMutableDictionary
+            change(dict)
+            let data = try PropertyListSerialization.data(fromPropertyList: dict, format: .binary, options: 0)
+
+            /// Create the temporary file with owner-only access before writing any licence data.
+            let temp = directory.appendingPathComponent(".secure-storage-" + UUID().uuidString)
+            let fd = open(temp.path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0o600)
+            guard fd >= 0 else { throw CocoaError(.fileWriteUnknown) }
+            defer {
+                close(fd)
+                unlink(temp.path)
+            }
+            let written = data.withUnsafeBytes { write(fd, $0.baseAddress, $0.count) }
+            guard written == data.count, fsync(fd) == 0, rename(temp.path, file.path) == 0 else {
+                throw CocoaError(.fileWriteUnknown)
+            }
+        }
+    }
+
     /// Core lvl 2
     
     private static func readDict() throws -> NSDictionary {
@@ -158,8 +218,20 @@ import Foundation
         guard status == errSecSuccess else { throw KeychainError.unhandledError(status: status) }
     }
     
+    /// A synchronizable read may return item-not-found even when the entitlement is missing.
+    /// Probe a unique, nonexistent item once. Only an explicit entitlement error enables local storage.
+    private static let missingEntitlement: Bool = {
+        var query = baseQuery()
+        query[kSecAttrLabel as String] = UUID().uuidString
+        let updates = [kSecValueData as String: Data()]
+        return SecItemUpdate(query as CFDictionary, updates as CFDictionary) == errSecMissingEntitlement
+    }()
+
     private static func readItem() throws -> CFData {
-        
+        if missingEntitlement {
+            throw KeychainError.unhandledError(status: errSecMissingEntitlement)
+        }
+
         var query = baseQuery()
         query[kSecReturnData as String] = kCFBooleanTrue!
         
