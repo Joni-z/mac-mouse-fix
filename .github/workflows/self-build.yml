@@ -1,0 +1,44 @@
+# Builds the app without signing it and leaves the result on the branch `build-output/<branch>`.
+name: Self Build
+
+on:
+  push:
+    branches: ['self-build', 'ci/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: self-build-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          set -o pipefail
+          mkdir -p out
+          { sw_vers; xcodebuild -version; git rev-parse HEAD; } | tee out/info.txt
+          xcodebuild -project "Mouse Fix.xcodeproj" -scheme "App - Release" -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath build \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO \
+            build > out/build.log 2>&1 || { echo failed > out/result.txt; exit 0; }
+          ditto -c -k --keepParent "build/Build/Products/Release/Mac Mouse Fix.app" out/app.zip
+          echo succeeded > out/result.txt
+
+      - name: Hand over the result
+        if: always()
+        run: |
+          grep -nE "error:|BUILD (FAILED|SUCCEEDED)" out/build.log | sort -u | head -60 > out/errors.txt || true
+          gzip -9 out/build.log || true
+          cd out
+          git init -q -b result
+          git config user.name github-actions && git config user.email github-actions@github.com
+          git add -A && git commit -q -m "Build of ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "result:build-output/${{ github.ref_name }}"
+          cat result.txt errors.txt
