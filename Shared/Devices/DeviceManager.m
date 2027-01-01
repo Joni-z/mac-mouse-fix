@@ -243,7 +243,8 @@ static void handleDeviceMatching(void *context, IOReturn result, void *sender, I
             __weak Device *weakDevice = newDevice;
             reader.handleReleaseOnStop = ^BOOL(NSNumber *button, CGEventRef event) {
                 Device *owner = weakDevice;
-                if (!owner) return YES; /// During deallocation, apps still need the up.
+                /// If the button tap is off, apps received the down directly and still need the up.
+                if (!owner || !ButtonInputReceiver.isRunning) return YES;
                 return [Buttons handleInputWithDevice:owner button:button downNotUp:NO event:event] == kMFEventPassThroughApproval;
             };
             [reader startOnRunLoop:CFRunLoopGetMain()];
