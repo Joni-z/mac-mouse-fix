@@ -238,6 +238,8 @@ static void handleDeviceMatching(void *context, IOReturn result, void *sender, I
 //        [ReactiveDeviceManager.shared handleAttachedDevicesDidChange];
         [SwitchMaster.shared attachedDevicesChangedWithDevices:_attachedDevices];
         
+        [newDevice.hiddenSideButtons startOnRunLoop:CFRunLoopGetMain()];
+
         ///  Notify other objects
 //        [Scroll decide];
 //        [ButtonInputReceiver decide];
@@ -294,6 +296,7 @@ static void handleDeviceRemoval(void *context, IOReturn result, void *sender, IO
     } else {
         
         /// Remove
+        [attachedDevice.hiddenSideButtons stop];
         [_attachedDevices removeObject:attachedDevice];
         
         /// Reset cache
