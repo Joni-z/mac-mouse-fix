@@ -222,8 +222,9 @@ class GeneralTabController: NSViewController {
         /// UI <-> data bindings
         
         showInMenuBar <~ menuBarToggle.reactive.boolValues
-        checkForUpdates <~ updatesToggle.reactive.boolValues
-        getBetaVersions <~ betaToggle.reactive.boolValues
+        /// Show the saved settings without changing them in the self-build.
+        updatesToggle.isEnabled = false
+        betaToggle.isEnabled = false
         
         if usingSwitch, #available(macOS 10.15, *) {
             (enableToggle as? NSSwitcherino)?.reactive.boolValue <~ EnabledState.shared
