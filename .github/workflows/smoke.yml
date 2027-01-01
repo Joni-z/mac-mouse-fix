@@ -2,7 +2,7 @@
 name: Smoke
 on:
   push:
-    branches: ['ci/smoke']
+    branches: ['ci/smoke-intel']
 permissions:
   contents: write
 jobs:
@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, xcode-27]
+        os: [macos-26-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
