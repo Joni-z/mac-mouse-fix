@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Smoke test
-        run: bash smoke/smoke.sh > /tmp/console.txt 2>&1 || true
+        run: bash smoke/wake.sh > /tmp/console.txt 2>&1 || true
       - name: Hand over the result
         if: always()
         env:

@@ -22,14 +22,12 @@ static void say(NSString *s) {
     fprintf(f, "%.3f %s\n", CFAbsoluteTimeGetCurrent(), s.UTF8String); fclose(f);
 }
 
+static BOOL isMouse(IOHIDDeviceRef d) {
+    return [(__bridge id)IOHIDDeviceGetProperty(d, CFSTR(kIOHIDPrimaryUsagePageKey)) isEqual:@1] && [(__bridge id)IOHIDDeviceGetProperty(d, CFSTR(kIOHIDPrimaryUsageKey)) isEqual:@2];
+}
 static CFTypeRef getProperty(IOHIDDeviceRef d, CFStringRef key) {
     CFTypeRef real = IOHIDDeviceGetProperty(d, key);
-    if (!mouse) {
-        NSNumber *page = (__bridge id)IOHIDDeviceGetProperty(d, CFSTR(kIOHIDPrimaryUsagePageKey)), *usage = (__bridge id)IOHIDDeviceGetProperty(d, CFSTR(kIOHIDPrimaryUsageKey));
-        say([NSString stringWithFormat:@"device page %@ usage %@ name %@ transport %@", page, usage, (__bridge id)IOHIDDeviceGetProperty(d, CFSTR(kIOHIDProductKey)), (__bridge id)IOHIDDeviceGetProperty(d, CFSTR(kIOHIDTransportKey))]);
-        if ([page isEqual:@1] && [usage isEqual:@2]) mouse = d;
-    }
-    if (d != mouse) return real;
+    if (!isMouse(d)) return real;
     static NSDictionary *fake; if (!fake) fake = @{ @kIOHIDVendorIDKey:@9354, @kIOHIDProductIDKey:@33382, @kIOHIDProductKey:@"OE909",
         @kIOHIDTransportKey:@"Bluetooth Low Energy", @kIOHIDReportDescriptorKey:[NSData dataWithBytes:desc length:sizeof desc] };
     id v = fake[(__bridge NSString *)key];
@@ -75,10 +73,15 @@ static void play(void) {
 }
 static void registerReport(IOHIDDeviceRef d, uint8_t *buffer, CFIndex length, IOHIDReportCallback callback, void *context) {
     IOHIDDeviceRegisterInputReportCallback(d, buffer, length, callback, context);
-    if (d != mouse) return;
+    if (!isMouse(d)) return;
+    if (callback) mouse = d;
+    uint64_t entry = 0; IORegistryEntryGetRegistryEntryID(IOHIDDeviceGetService(d), &entry);
+    say([NSString stringWithFormat:@"mouse entry %llu", entry]);
     report = callback; if (callback) reportContext = context;
     say(callback ? @"helper reads the side buttons" : @"helper stops reading the side buttons");
-    static BOOL started; if (callback && !started) { started = YES; play(); }
+    static BOOL started; static int count; if (callback) count++;
+    /// With this file, wait for the mouse to reconnect before pressing anything.
+    if (callback && !started && (count > 1 || access("/tmp/reconnect", F_OK))) { started = YES; play(); }
 }
 INTERPOSE(registerReport, IOHIDDeviceRegisterInputReportCallback)
 static void registerRemoval(IOHIDManagerRef m, IOHIDDeviceCallback callback, void *context) {
