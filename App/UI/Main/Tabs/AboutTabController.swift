@@ -95,7 +95,7 @@ class AboutTabController: NSViewController {
         let versionFormat = MFLocalizedString("app-version", comment: "Note: %@ will be the app version, e.g. '3.0.0 (22027)'")
         let versionFormatExists = versionFormat.count != 0 && versionFormat != "app-version"
         let versionNumbers = "\(Locator.bundleVersionShort()) (\(Locator.bundleVersion()))"
-        versionField.stringValue = versionFormatExists ? String(format: versionFormat, versionNumbers) : versionNumbers
+        versionField.stringValue = (versionFormatExists ? String(format: versionFormat, versionNumbers) : versionNumbers) + " · OE909"
         
         /// Init trialSectionManager
         ///     The manager swaps out the trialSection and stuff, so always access the trialSection through the manager!
