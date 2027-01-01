@@ -29,11 +29,11 @@ CFMachPortRef _keyCaptureEventTap;
     if (_keyCaptureEventTap == nil) {
         _keyCaptureEventTap = [ModificationUtility createEventTapWithLocation:kCGHIDEventTap mask:CGEventMaskBit(kCGEventKeyDown) | CGEventMaskBit(NSEventTypeSystemDefined) option:kCGEventTapOptionDefault placement:kCGHeadInsertEventTap callback:keyCaptureModeCallback];
     }
-    CGEventTapEnable(_keyCaptureEventTap, true);
+    if (_keyCaptureEventTap) CGEventTapEnable(_keyCaptureEventTap, true);
 }
 
 + (void)disable {
-    CGEventTapEnable(_keyCaptureEventTap, false);
+    if (_keyCaptureEventTap) CGEventTapEnable(_keyCaptureEventTap, false);
 }
 
 CGEventRef  _Nullable keyCaptureModeCallback(CGEventTapProxy proxy, CGEventType type, CGEventRef event, void *userInfo) {

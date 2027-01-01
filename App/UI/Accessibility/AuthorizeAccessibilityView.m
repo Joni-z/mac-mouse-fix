@@ -24,6 +24,9 @@
 @interface AuthorizeAccessibilityView ()
 
 @property (weak) IBOutlet Hyperlink *openSettingsLink;
+@property (weak) IBOutlet NSTextField *permissionTitle;
+@property (weak) IBOutlet NSTextField *permissionHint;
+@property (weak) IBOutlet NSTextField *permissionStep;
 
 @end
 
@@ -63,7 +66,12 @@ AuthorizeAccessibilityView *_accViewController;
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    if (@available(macOS 13.0, *)) { } else {
+    if (@available(macOS 27.3, *)) {
+        self.permissionTitle.stringValue = @"Allow Mac Mouse Fix Helper to read mouse input";
+        self.permissionHint.stringValue = @"If the old helper is still listed, remove its entries.\nThen click Cancel and enable Mac Mouse Fix again.";
+        self.permissionStep.lineBreakMode = NSLineBreakByWordWrapping;
+        self.permissionStep.stringValue = @"In System & App Protection Override, select\nOverride System Protections for Mac Mouse Fix Helper.\nThen allow the helper in Input Monitoring.";
+    } else if (@available(macOS 13.0, *)) { } else {
         self.openSettingsLink.stringValue = MFLocalizedString(
             @"accessibility.settings-link.pre-ventura",
             @"Will be used in a context like this: \n"

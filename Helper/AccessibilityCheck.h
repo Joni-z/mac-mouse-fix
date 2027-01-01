@@ -13,6 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface AccessibilityCheck : NSObject
 + (Boolean)checkAccessibilityAndUpdateSystemSettings;
++ (BOOL)isWaitingForPermissions;
 @end
 
 NS_ASSUME_NONNULL_END

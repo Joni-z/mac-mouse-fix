@@ -9,6 +9,9 @@
         <customObject id="-2" userLabel="File's Owner" customClass="AuthorizeAccessibilityView">
             <connections>
                 <outlet property="openSettingsLink" destination="xUD-oJ-hdN" id="E5T-zj-scq"/>
+                <outlet property="permissionTitle" destination="3VE-AW-Zcd" id="oQ1-rR-HgV"/>
+                <outlet property="permissionHint" destination="ehG-P7-Fzq" id="zC7-dJ-lvF"/>
+                <outlet property="permissionStep" destination="9kK-bF-abK" id="yVP-Xm-2bx"/>
                 <outlet property="view" destination="1T3-8f-fdJ" id="A2e-7M-lzh"/>
             </connections>
         </customObject>

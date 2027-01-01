@@ -101,6 +101,7 @@ static int64_t _lastEventDelta;
 }
 
 + (void)freezeAtPosition:(CGPoint)origin keepPointerMoving:(BOOL)keepPointerMoving {
+    if (!_eventTap) return;
     /// Internal helper function
     
     /// Lock
@@ -156,7 +157,7 @@ CGEventRef _Nullable mouseMovedCallback(CGEventTapProxy proxy, CGEventType type,
         
         DDLogInfo("PointerFreeze eventTap disabled by %@", type == kCGEventTapDisabledByTimeout ? @"timeout. Re-enabling." : @"user input.");
         
-        if (type == kCGEventTapDisabledByTimeout) {
+        if (type == kCGEventTapDisabledByTimeout && _eventTap) {
 //            assert(false); /// Not sure this ever times out
             CGEventTapEnable(_eventTap, true);
             _coolEventTapIsEnabled = true;
@@ -213,6 +214,7 @@ CGEventRef _Nullable mouseMovedCallback(CGEventTapProxy proxy, CGEventType type,
 }
 
 + (void)unfreeze {
+    if (!_eventTap) return;
     
     /// Record timestamp
     CFTimeInterval timeSinceLastEvent = CACurrentMediaTime() - _lastEventTimestamp;

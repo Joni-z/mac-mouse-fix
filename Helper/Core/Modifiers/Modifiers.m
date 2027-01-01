@@ -63,6 +63,10 @@ static NSMutableDictionary *_modifiers;
         /// Create keyboard modifier event tap
         CGEventMask mask = CGEventMaskBit(kCGEventFlagsChanged);
         _kbModEventTap = CGEventTapCreate(kCGHIDEventTap, kCGHeadInsertEventTap, kCGEventTapOptionListenOnly, mask, kbModsChanged, NULL);
+        if (!_kbModEventTap) {
+            DDLogError("Modifiers: CGEventTapCreate failed");
+            return;
+        }
         CFRunLoopSourceRef runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, _kbModEventTap, 0);
         CFRunLoopAddSource(CFRunLoopGetCurrent(), runLoopSource, kCFRunLoopDefaultMode);
         CFRelease(runLoopSource);
@@ -188,7 +192,7 @@ static CFMachPortRef _kbModEventTap;
     /// TODO: @crash Implement Solution Idea 2.
     
     _kbModPriority = priority;
-    CGEventTapEnable(_kbModEventTap, _kbModPriority == kMFModifierPriorityActiveListen);
+    if (_kbModEventTap) CGEventTapEnable(_kbModEventTap, _kbModPriority == kMFModifierPriorityActiveListen);
 }
 
 + (void)setButtonModifierPriority:(MFModifierPriority)priority {
@@ -218,7 +222,7 @@ CGEventRef _Nullable kbModsChanged(CGEventTapProxy proxy, CGEventType type, CGEv
     
     if (type == kCGEventTapDisabledByTimeout || type == kCGEventTapDisabledByUserInput) {
         
-        if (type == kCGEventTapDisabledByTimeout) {
+        if (type == kCGEventTapDisabledByTimeout && _kbModEventTap) {
             CGEventTapEnable(_kbModEventTap, true);
         }
         

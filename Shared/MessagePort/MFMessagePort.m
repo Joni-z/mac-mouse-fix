@@ -228,16 +228,20 @@ static CFDataRef _Nullable didReceiveMessage(CFMessagePortRef port, SInt32 messa
     #elif IS_HELPER
         
         if ((0)) ;
-        xxx(@"configFileChanged") {
-            [Config loadFileAndUpdateStates];
-        }
         xxx(@"terminate") {
     //            [NSApp.delegate applicationWillTerminate:[[NSNotification alloc] init]]; /// This creates an infinite loop or something? The statement below is never executed.
             [NSApp terminate:NULL];
         }
         xxx(@"checkAccessibility") {
-            BOOL isTrusted = [AccessibilityCheck checkAccessibilityAndUpdateSystemSettings];
+            BOOL isTrusted = ![AccessibilityCheck isWaitingForPermissions] && [AccessibilityCheck checkAccessibilityAndUpdateSystemSettings];
             response = @(isTrusted);
+        }
+        else if ([AccessibilityCheck isWaitingForPermissions]) {
+            /// Config updates and input commands require the post-permission queues and taps.
+            return NULL;
+        }
+        xxx(@"configFileChanged") {
+            [Config loadFileAndUpdateStates];
         }
         xxx(@"enableAddMode") {
             BOOL success = [Remap enableAddMode];

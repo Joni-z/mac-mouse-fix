@@ -35,14 +35,14 @@ static CFMachPortRef _eventTap;
 }
 
 + (void)start {
-    CGEventTapEnable(_eventTap, true);
+    if (_eventTap) CGEventTapEnable(_eventTap, true);
 }
 + (void)stop {
-    CGEventTapEnable(_eventTap, false);
+    if (_eventTap) CGEventTapEnable(_eventTap, false);
 }
 + (BOOL)isRunning {
     /// Only used for debug inspection at the time of writing. Shouldn't need it for anything else.
-    return CGEventTapIsEnabled(_eventTap);
+    return _eventTap && CGEventTapIsEnabled(_eventTap);
 }
 
 static void registerInputCallback() {
@@ -63,6 +63,11 @@ static void registerInputCallback() {
     /// Create tap
     _eventTap = CGEventTapCreate(kCGHIDEventTap, kCGHeadInsertEventTap, kCGEventTapOptionDefault, mask, eventTapCallback, NULL);
     
+    if (!_eventTap) {
+        DDLogError("ButtonInputReceiver: CGEventTapCreate failed");
+        return;
+    }
+
     /// Get source
     CFRunLoopSourceRef runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, _eventTap, 0);
     
@@ -87,7 +92,7 @@ static CGEventRef eventTapCallback(CGEventTapProxy proxy, CGEventType type, CGEv
         
         DDLogDebug("ButtonInputReceiver eventTap was disabled by %@", type == kCGEventTapDisabledByTimeout ? @"timeout. Re-enabling." : @"user input.");
         
-        if (type == kCGEventTapDisabledByTimeout) {
+        if (type == kCGEventTapDisabledByTimeout && _eventTap) {
             CGEventTapEnable(_eventTap, true);
         }
         return event;

@@ -92,6 +92,10 @@ BOOL directionChanged(MFDirection direction1, MFDirection direction2) {
                                     runLoop:(CFRunLoopRef)runLoop {
     CFMachPortRef eventTap = CGEventTapCreate(location, placement, option, mask, callback, NULL);
     /// ^ Make sure to use the same EventTapLocation and EventTapPlacement here as you do in ButtonInputReceiver, otherwise there'll be timing and ordering issues! (This was one of the causes for the stuck bug and also caused other issues)
+    if (!eventTap) {
+        DDLogError("ModificationUtility: CGEventTapCreate failed");
+        return NULL;
+    }
     CFRunLoopSourceRef runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, eventTap, 0);
     CFRunLoopAddSource(runLoop, runLoopSource, kCFRunLoopCommonModes);
     CFRelease(runLoopSource);

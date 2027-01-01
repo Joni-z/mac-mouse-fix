@@ -121,7 +121,7 @@ static ModifiedDragState _drag;
         
         CFMachPortRef eventTap = [ModificationUtility createEventTapWithLocation:location mask:mask option:option placement:placement callback:eventTapCallBack runLoop:GlobalEventTapThread.runLoop];
         
-        _drag.eventTap = eventTap;
+        if (eventTap) _drag.eventTap = eventTap;
     }
 }
 
@@ -189,6 +189,7 @@ static ModifiedDragState _drag;
     });
 }
 void initDragState_Unsafe(void) {
+    if (!_drag.eventTap) return;
     
     _drag.origin = getRoundedPointerLocation();
     _drag.originOffset = (Vector){0};
@@ -211,7 +212,7 @@ static CGEventRef __nullable eventTapCallBack(CGEventTapProxy proxy, CGEventType
         
         DDLogDebug("ModifiedDrag eventTap was disabled by %@", type == kCGEventTapDisabledByTimeout ? @"timeout. Re-enabling." : @"user input.");
         
-        if (type == kCGEventTapDisabledByTimeout) {
+        if (type == kCGEventTapDisabledByTimeout && _drag.eventTap) {
 //            assert(false); /// Not sure this ever times out
             CGEventTapEnable(_drag.eventTap, true);
         }
@@ -249,7 +250,7 @@ static CGEventRef __nullable eventTapCallBack(CGEventTapProxy proxy, CGEventType
             ///     We implemented the same idea in PointerFreeze.
             ///     Actually, the check for kMFModifiedInputActivationStateNone below has the same effect, but I think but this makes it clearer?
             
-            if (!CGEventTapIsEnabled(_drag.eventTap)) {
+            if (!_drag.eventTap || !CGEventTapIsEnabled(_drag.eventTap)) {
                 return;
             }
             
@@ -431,7 +432,7 @@ void deactivate_Unsafe(BOOL cancel) {
     _drag.activationState = kMFModifiedInputActivationStateNone;
     
     /// Disable eventTap
-    CGEventTapEnable(_drag.eventTap, false);
+    if (_drag.eventTap) CGEventTapEnable(_drag.eventTap, false);
     
     /// Debug
     DDLogDebug("modifiedDrag disabled drag eventTap. Caller info: %@", [SharedUtility callerInfo]);

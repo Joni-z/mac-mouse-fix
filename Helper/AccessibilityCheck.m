@@ -31,6 +31,12 @@
 
 @implementation AccessibilityCheck
 
+static BOOL _waitingForPermissions;
+
++ (BOOL)isWaitingForPermissions {
+    return _waitingForPermissions;
+}
+
 /// Load
 
 + (void)load {
@@ -51,6 +57,9 @@
         ///
         /// Process args
         if ([args containsObject:@"forceUpdateAccessibilitySettings"]) {
+
+            /// A missing second permission must never reset the first one.
+            if (@available(macOS 27.3, *)) exit(0);
             
             ///
             /// Force update accessibility settings, then exit immediately
@@ -142,7 +151,12 @@
         /// Workaround for macOS bug
         ///     If there's still and old version of the helper in System Settings, the user won't be able to trust the new helper. So we remove the old helper from System Settings and add the new one again.
 
-        [HelperServices launchHelperInstanceWithMessage:@"forceUpdateAccessibilitySettings"];
+        if (@available(macOS 27.3, *)) {
+            /// KeepAlive would relaunch us immediately. Stay idle until both grants are effective.
+            _waitingForPermissions = YES;
+        } else {
+            [HelperServices launchHelperInstanceWithMessage:@"forceUpdateAccessibilitySettings"];
+        }
 
         /// Notify main app
         NSDictionary *payload = @{
@@ -158,6 +172,7 @@
             BOOL hasAccessibility = [self checkAccessibilityAndUpdateSystemSettings];
             
             if (hasAccessibility) {
+                if (@available(macOS 27.3, *)) [timer invalidate];
                 /// Restart helper
                 ///     Use a 0.5s delay so the accessibilitySheet can first animate out before the mainApp's UI activates. Without the delay there is slight visual jank.
                 ///     Edit: We refactored the accessibility stuff in 144296c225dbdd9f49598823fb73ad503b2b2e2d and now the delay is not necessary anymore. Maybe has to do with us removing the automatic removing of the accessibilitySheet on a timer
@@ -261,26 +276,40 @@
     }
 }
 
+static CGEventRef probeTapCallback(CGEventTapProxy proxy, CGEventType type, CGEventRef event, void *userInfo) {
+    return event;
+}
+
 + (Boolean)checkAccessibilityAndUpdateSystemSettings {
-    
-    /// Check if accessibility is enabled.
-    ///     Also adds MMF to the list in System Settings
-    
-    /// Create options
-    /// - Suppresses macOS user prompts with the `kAXTrustedCheckOptionPrompt` parameter.
-    /// - Doesn't seem to work right now. Still prompts if MMF wasn't in the System Settings list before hand. Testing under Ventura RC.
-    /// - TODO: Simplify by moving to NSDictionary and bridging to CFDictionaryRef
-    CFMutableDictionaryRef options = CFDictionaryCreateMutable(kCFAllocatorDefault, 1, NULL, NULL);
-    CFDictionaryAddValue(options, kAXTrustedCheckOptionPrompt, kCFBooleanFalse);
-    
-    /// Call core function
-    ///     This also makes the helper show up in System Settings and shows the macOS user prompt (if we don't suppress the prompt)
-    ///     But it seems making the helper show up in System Settings only works the first time calling this func after the helper has been launched.
-    Boolean isTrusted = AXIsProcessTrustedWithOptions(options);
-    
-    /// Release & return
-    CFRelease(options);
-    return isTrusted;
+
+    /// A replacement signature needs a fresh grant. Prompt once, never on each poll.
+    BOOL prompt = NO;
+    if (@available(macOS 27.3, *)) {
+        static BOOL didPrompt = NO;
+        prompt = !didPrompt;
+        didPrompt = YES;
+    }
+    NSDictionary *options = @{ (__bridge NSString *)kAXTrustedCheckOptionPrompt: @(prompt) };
+    if (!AXIsProcessTrustedWithOptions((__bridge CFDictionaryRef)options)) return NO;
+
+    if (@available(macOS 27.3, *)) {
+        /// "Choose Apps" can satisfy AX without allowing an active HID event tap.
+        CFMachPortRef tap = CGEventTapCreate(kCGHIDEventTap, kCGHeadInsertEventTap, kCGEventTapOptionDefault,
+                                             CGEventMaskBit(kCGEventOtherMouseDown), probeTapCallback, NULL);
+        if (!tap) return NO;
+        CFMachPortInvalidate(tap);
+        CFRelease(tap);
+
+        /// IOHIDDeviceOpen and listen-only keyboard taps also need Input Monitoring.
+        if (!CGPreflightListenEventAccess()) {
+            static dispatch_once_t request;
+            dispatch_once(&request, ^{
+                CGRequestListenEventAccess();
+            });
+            return NO;
+        }
+    }
+    return YES;
 }
 
 @end

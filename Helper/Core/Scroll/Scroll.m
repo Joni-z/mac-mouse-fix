@@ -83,10 +83,14 @@ static CFTimeInterval _lastScrollAnalysisResultTimeStamp;
         CGEventMask mask = CGEventMaskBit(kCGEventScrollWheel);
         _eventTap = CGEventTapCreate(kCGHIDEventTap, kCGHeadInsertEventTap, kCGEventTapOptionDefault, mask, eventTapCallback, NULL);
         DDLogDebug("Scroll.m: _eventTap: %@", _eventTap);
-        CFRunLoopSourceRef runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, _eventTap, 0);
-        CFRunLoopAddSource(CFRunLoopGetCurrent(), runLoopSource, kCFRunLoopCommonModes);
-        CFRelease(runLoopSource);
-        CGEventTapEnable(_eventTap, false); // Not sure if this does anything
+        if (_eventTap) {
+            CFRunLoopSourceRef runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, _eventTap, 0);
+            CFRunLoopAddSource(CFRunLoopGetCurrent(), runLoopSource, kCFRunLoopCommonModes);
+            CFRelease(runLoopSource);
+            CGEventTapEnable(_eventTap, false); // Not sure if this does anything
+        } else {
+            DDLogError("Scroll: CGEventTapCreate failed");
+        }
     }
     
     /// Create animator
@@ -126,6 +130,7 @@ void resetState_Unsafe(void) {
 //}
 
 + (void)startReceiving {
+    if (!_eventTap) return;
     
     
     /// Notes:
@@ -146,6 +151,7 @@ void resetState_Unsafe(void) {
 }
 
 + (void)stopReceiving {
+    if (!_eventTap) return;
     
     /// Notes:
     /// - Are there other things we should enable/disable here? ScrollModifiers.reactToModiferChange() comes to mind
@@ -163,7 +169,7 @@ void resetState_Unsafe(void) {
 
 + (BOOL)isReceiving {
     /// At the time of writing we just need this for debugging. Should'nt ever need it for something else I think.
-    return CGEventTapIsEnabled(_eventTap);
+    return _eventTap && CGEventTapIsEnabled(_eventTap);
 }
 
 #pragma mark - Event tap
@@ -205,7 +211,7 @@ static CGEventRef eventTapCallback(CGEventTapProxy proxy, CGEventType type, CGEv
 
         DDLogDebug("Scroll.m: eventTap was disabled by %@", type == kCGEventTapDisabledByTimeout ? @"timeout. Re-enabling." : @"user input.");
         
-        if (type == kCGEventTapDisabledByTimeout) {
+        if (type == kCGEventTapDisabledByTimeout && _eventTap) {
             CGEventTapEnable(_eventTap, true);
         }
         
