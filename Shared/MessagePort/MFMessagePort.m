@@ -236,6 +236,9 @@ static CFDataRef _Nullable didReceiveMessage(CFMessagePortRef port, SInt32 messa
             BOOL isTrusted = ![AccessibilityCheck isWaitingForPermissions] && [AccessibilityCheck checkAccessibilityAndUpdateSystemSettings];
             response = @(isTrusted);
         }
+        xxx(@"needsInputMonitoring") {
+            response = @([AccessibilityCheck needsInputMonitoring]);
+        }
         xxx(@"getBundleVersion") {
             response = @(Locator.bundleVersion);
         }

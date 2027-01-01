@@ -32,6 +32,11 @@
 @implementation AccessibilityCheck
 
 static BOOL _waitingForPermissions;
+static BOOL _needsInputMonitoring;
+
++ (BOOL)needsInputMonitoring {
+    return _needsInputMonitoring;
+}
 
 + (BOOL)isWaitingForPermissions {
     return _waitingForPermissions;
@@ -283,6 +288,7 @@ static CGEventRef probeTapCallback(CGEventTapProxy proxy, CGEventType type, CGEv
 + (Boolean)checkAccessibilityAndUpdateSystemSettings {
 
     /// A replacement signature needs a fresh grant. Prompt once, never on each poll.
+    _needsInputMonitoring = NO;
     BOOL prompt = NO;
     if (@available(macOS 27.3, *)) {
         static BOOL didPrompt = NO;
@@ -302,6 +308,7 @@ static CGEventRef probeTapCallback(CGEventTapProxy proxy, CGEventType type, CGEv
 
         /// IOHIDDeviceOpen and listen-only keyboard taps also need Input Monitoring.
         if (!CGPreflightListenEventAccess()) {
+            _needsInputMonitoring = YES;
             static dispatch_once_t request;
             dispatch_once(&request, ^{
                 CGRequestListenEventAccess();

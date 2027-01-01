@@ -10,6 +10,7 @@
 #import "Links.h"
 #import "SharedUtility.h"
 #import "Logging.h"
+#import "MFMessagePort.h"
 
 @implementation Links
 
@@ -48,6 +49,13 @@
             /// - This is used on the accessibility sheet.
             /// - This link works on pre-Ventura *System Preferences* as well as Ventura-and-later *System Settings*. Evidence that this works pre-Ventura: This link shows up on a GitHub Gist which documents pre-Ventura System Preferences urls: https://gist.github.com/rmcdongit/f66ff91e0dad78d4d6346a75ded4b751
             result = @"x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility";
+#if IS_MAIN_APP
+            /// Resolve on click. The same sheet stays open while the helper waits for both permissions.
+            if (@available(macOS 27.3, *)) {
+                NSNumber *needsInputMonitoring = (NSNumber *)[MFMessagePort sendMessage:@"needsInputMonitoring" withPayload:nil waitForReply:YES];
+                if (needsInputMonitoring.boolValue) result = @"x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent";
+            }
+#endif
         }
         
         xxx(kMFLinkID_MailToNoah) {

@@ -67,10 +67,18 @@ AuthorizeAccessibilityView *_accViewController;
     [super viewDidLoad];
     
     if (@available(macOS 27.3, *)) {
-        self.permissionTitle.stringValue = @"Allow Mac Mouse Fix Helper to read mouse input";
-        self.permissionHint.stringValue = @"If the old helper is still listed, remove its entries.\nThen click Cancel and enable Mac Mouse Fix again.";
-        self.permissionStep.lineBreakMode = NSLineBreakByWordWrapping;
-        self.permissionStep.stringValue = @"In System & App Protection Override, select\nOverride System Protections for Mac Mouse Fix Helper.\nThen allow the helper in Input Monitoring.";
+        NSString *localization = NSBundle.mainBundle.preferredLocalizations.firstObject;
+        if ([localization hasPrefix:@"zh"]) {
+            self.permissionTitle.stringValue = @"为 Mac Mouse Fix Helper 授权";
+            self.permissionHint.stringValue = @"在“系统与App保护覆盖”中打开“控制整台Mac和所有App”。\n若旧授权无效，请移除旧条目，点“取消”后重新启用。";
+            self.openSettingsLink.stringValue = @"打开“系统设置” > “隐私与安全”";
+            self.permissionStep.stringValue = @"确认“允许系统与App保护覆盖”，再开启“输入监控”。";
+        } else {
+            self.permissionTitle.stringValue = @"Grant access to Mac Mouse Fix Helper";
+            self.permissionHint.stringValue = @"System & App Protection Override → Override System Protections\nIf an old entry is still on, remove it, click Cancel and try again.";
+            self.openSettingsLink.stringValue = @"Open System Settings › Privacy & Security";
+            self.permissionStep.stringValue = @"Confirm, then enable Input Monitoring.";
+        }
     } else if (@available(macOS 13.0, *)) { } else {
         self.openSettingsLink.stringValue = MFLocalizedString(
             @"accessibility.settings-link.pre-ventura",
