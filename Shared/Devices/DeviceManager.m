@@ -184,10 +184,16 @@ static void setupDeviceMatchingAndRemovalCallbacks() {
     NSDictionary *matchDict3 = @{
         @(kIOHIDDeviceUsagePageKey): @(kHIDPage_GenericDesktop),
         @(kIOHIDDeviceUsageKey): @(kHIDUsage_GD_Mouse),
-        @(kIOHIDTransportKey): @("Bluetooth Low Energy"), // kIOHIDTransportBluetoothLowEnergyValue doesn't work (resolves to "BluetoothLowEnergy")
+        @(kIOHIDTransportKey): @("Bluetooth Low Energy"),
+    };
+    /// Keep the transport strings mutually exclusive. IOHIDManager returns one device per matching dictionary.
+    NSDictionary *matchDict4 = @{
+        @(kIOHIDDeviceUsagePageKey): @(kHIDPage_GenericDesktop),
+        @(kIOHIDDeviceUsageKey): @(kHIDUsage_GD_Mouse),
+        @(kIOHIDTransportKey): @(kIOHIDTransportBluetoothLowEnergyValue),
     };
 
-    NSArray *matchArray = @[matchDict1, matchDict2, matchDict3];
+    NSArray *matchArray = @[matchDict1, matchDict2, matchDict3, matchDict4];
     
     /// Register the Matching Dictionary to the HID Manager
     IOHIDManagerSetDeviceMatchingMultiple(_manager, (__bridge CFArrayRef)matchArray);
