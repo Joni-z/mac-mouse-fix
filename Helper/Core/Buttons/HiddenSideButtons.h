@@ -33,8 +33,9 @@ MFHiddenSideButtonsReadResult MFHiddenSideButtonsReadReport(MFHiddenSideButtonsL
 
 @interface HiddenSideButtons : NSObject
 
-/// nil unless device is a known affected Bluetooth mouse with the expected descriptor defect. Must already be open.
-+ (instancetype _Nullable)hiddenSideButtonsForDevice:(IOHIDDeviceRef)device;
+/// nil unless device is a known affected Bluetooth mouse with the expected descriptor defect.
+/// opened: whether IOHIDDeviceOpen succeeded. If not, it's tried again while listening.
++ (instancetype _Nullable)hiddenSideButtonsForDevice:(IOHIDDeviceRef)device opened:(BOOL)opened;
 
 @property (nonatomic, copy, nullable) BOOL (^userIsActive)(void);
 

@@ -189,6 +189,8 @@ static BOOL isKnownMouse(IOHIDDeviceRef device) {
     IOHIDDeviceRef _device;
     MFHiddenSideButtonsLayout _layout;
     CFRunLoopRef _runLoop;
+    BOOL _opened;
+    CFRunLoopTimerRef _openTimer;
     uint8_t _report[maxReportBytes];
 
     CGEventSourceRef _source;
@@ -198,7 +200,7 @@ static BOOL isKnownMouse(IOHIDDeviceRef device) {
     uint8_t _pressed;
 }
 
-+ (instancetype)hiddenSideButtonsForDevice:(IOHIDDeviceRef)device {
++ (instancetype)hiddenSideButtonsForDevice:(IOHIDDeviceRef)device opened:(BOOL)opened {
 
     NSString *transport = (__bridge NSString *)IOHIDDeviceGetProperty(device, CFSTR(kIOHIDTransportKey));
     if (![transport isKindOfClass:NSString.class] || ![transport localizedCaseInsensitiveContainsString:@"bluetooth"] ||
@@ -212,6 +214,7 @@ static BOOL isKnownMouse(IOHIDDeviceRef device) {
     reader->_layout = layout;
     reader->_device = device;
     CFRetain(device);
+    reader->_opened = opened;
 
     /// IOUtility tries the service itself before its parents when resolving the sender.
     io_service_t service = IOHIDDeviceGetService(device);
@@ -232,11 +235,36 @@ static BOOL isKnownMouse(IOHIDDeviceRef device) {
     _runLoop = runLoop;
     CFRetain(runLoop);
     _waitingForNeutral = YES;
+    if (_opened) {
+        [self startReading];
+        return;
+    }
 
+    /// Opening can fail while a mouse reconnects, for example after sleep. Without a retry, its side buttons would stay dead.
+    __weak HiddenSideButtons *weakSelf = self;
+    _openTimer = CFRunLoopTimerCreateWithHandler(NULL, CFAbsoluteTimeGetCurrent() + 1, 2, 0, 0, ^(CFRunLoopTimerRef timer) {
+        (void)timer;
+        HiddenSideButtons *reader = weakSelf;
+        if (!reader || IOHIDDeviceOpen(reader->_device, kIOHIDOptionsTypeNone) != kIOReturnSuccess) return;
+        reader->_opened = YES;
+        [reader stopRetrying];
+        [reader startReading];
+    });
+    CFRunLoopAddTimer(runLoop, _openTimer, kCFRunLoopDefaultMode);
+}
+
+- (void)startReading {
     /// The owning Device keeps self and the report buffer alive until removal.
     /// Scheduling replaces the manager's schedule. Keep the same loop and mode until removal.
     IOHIDDeviceRegisterInputReportCallback(_device, _report, sizeof(_report), handleReport, (__bridge void *)self);
-    IOHIDDeviceScheduleWithRunLoop(_device, runLoop, kCFRunLoopDefaultMode);
+    IOHIDDeviceScheduleWithRunLoop(_device, _runLoop, kCFRunLoopDefaultMode);
+}
+
+- (void)stopRetrying {
+    if (!_openTimer) return;
+    CFRunLoopTimerInvalidate(_openTimer);
+    CFRelease(_openTimer);
+    _openTimer = NULL;
 }
 
 - (void)stop {
@@ -244,9 +272,12 @@ static BOOL isKnownMouse(IOHIDDeviceRef device) {
     assert(_runLoop == CFRunLoopGetCurrent());
     CFRunLoopRef runLoop = _runLoop;
     _runLoop = NULL;
-    IOHIDDeviceUnscheduleFromRunLoop(_device, runLoop, kCFRunLoopDefaultMode);
-    /// IOKit identifies the callback to remove by its original context.
-    IOHIDDeviceRegisterInputReportCallback(_device, _report, 0, NULL, (__bridge void *)self);
+    [self stopRetrying];
+    if (_opened) {
+        IOHIDDeviceUnscheduleFromRunLoop(_device, runLoop, kCFRunLoopDefaultMode);
+        /// IOKit identifies the callback to remove by its original context.
+        IOHIDDeviceRegisterInputReportCallback(_device, _report, 0, NULL, (__bridge void *)self);
+    }
     CFRelease(runLoop);
     [self updatePressed:0];
 }

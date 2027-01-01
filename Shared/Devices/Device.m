@@ -132,9 +132,7 @@
         }
         
         /// Both the button tap and the recommended preset depend on this count.
-        if (ret == kIOReturnSuccess) {
-            _hiddenSideButtons = [HiddenSideButtons hiddenSideButtonsForDevice:device];
-        }
+        _hiddenSideButtons = [HiddenSideButtons hiddenSideButtonsForDevice:device opened:ret == kIOReturnSuccess];
         _nOfButtons = _hiddenSideButtons ? 5 : maxButtonNumber;
         
 #if IS_HELPER
