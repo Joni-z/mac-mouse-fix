@@ -1,0 +1,60 @@
+12385:  264 |         decoder = [((NSKeyedUnarchiver *)decoder) initForReadingFromData: archive error: &error];
+12601:/Users/runner/work/mac-mouse-fix/mac-mouse-fix/Shared/Utility/SharedUtility.m:774:72: warning: 'archivedDataWithRootObject:' is deprecated: first deprecated in macOS 10.14 - Use +archivedDataWithRootObject:requiringSecureCoding:error: instead [-Wdeprecated-declarations]
+12606:   47 | + (NSData *)archivedDataWithRootObject:(id)rootObject API_DEPRECATED("Use +archivedDataWithRootObject:requiringSecureCoding:error: instead", macosx(10.2,10.14), ios(2.0,12.0), watchos(2.0,5.0), tvos(9.0,12.0));
+12611:/Users/runner/work/mac-mouse-fix/mac-mouse-fix/Shared/Utility/SharedUtility.m:774:31: warning: 'unarchiveObjectWithData:' is deprecated: first deprecated in macOS 10.14 - Use +unarchivedObjectOfClass:fromData:error: instead [-Wdeprecated-declarations]
+12616:  154 | + (nullable id)unarchiveObjectWithData:(NSData *)data API_DEPRECATED("Use +unarchivedObjectOfClass:fromData:error: instead", macosx(10.2,10.14), ios(2.0,12.0), watchos(2.0,5.0), tvos(9.0,12.0));
+13020:   98 |     [SharedUtility launchCLT:xattrURL withArguments:@[@"-cr", untranslocatedURL.path] error:&error];
+13023:  107 |     [SharedUtility launchCLT:openURL withArguments:@[@"-n", @"-a", untranslocatedURL.path] error:&error];
+13622:/Users/runner/work/mac-mouse-fix/mac-mouse-fix/Shared/MessagePort/MFMessagePort.m:337:66: warning: 'archivedDataWithRootObject:' is deprecated: first deprecated in macOS 10.14 - Use +archivedDataWithRootObject:requiringSecureCoding:error: instead [-Wdeprecated-declarations]
+13627:   47 | + (NSData *)archivedDataWithRootObject:(id)rootObject API_DEPRECATED("Use +archivedDataWithRootObject:requiringSecureCoding:error: instead", macosx(10.2,10.14), ios(2.0,12.0), watchos(2.0,5.0), tvos(9.0,12.0));
+13629:/Users/runner/work/mac-mouse-fix/mac-mouse-fix/Shared/MessagePort/MFMessagePort.m:362:39: warning: 'unarchiveObjectWithData:' is deprecated: first deprecated in macOS 10.14 - Use +unarchivedObjectOfClass:fromData:error: instead [-Wdeprecated-declarations]
+13634:  154 | + (nullable id)unarchiveObjectWithData:(NSData *)data API_DEPRECATED("Use +unarchivedObjectOfClass:fromData:error: instead", macosx(10.2,10.14), ios(2.0,12.0), watchos(2.0,5.0), tvos(9.0,12.0));
+13636:/Users/runner/work/mac-mouse-fix/mac-mouse-fix/Shared/MessagePort/MFMessagePort.m:136:52: warning: 'unarchiveObjectWithData:' is deprecated: first deprecated in macOS 10.14 - Use +unarchivedObjectOfClass:fromData:error: instead [-Wdeprecated-declarations]
+13641:  154 | + (nullable id)unarchiveObjectWithData:(NSData *)data API_DEPRECATED("Use +unarchivedObjectOfClass:fromData:error: instead", macosx(10.2,10.14), ios(2.0,12.0), watchos(2.0,5.0), tvos(9.0,12.0));
+13643:/Users/runner/work/mac-mouse-fix/mac-mouse-fix/Shared/MessagePort/MFMessagePort.m:295:63: warning: 'archivedDataWithRootObject:' is deprecated: first deprecated in macOS 10.14 - Use +archivedDataWithRootObject:requiringSecureCoding:error: instead [-Wdeprecated-declarations]
+13648:   47 | + (NSData *)archivedDataWithRootObject:(id)rootObject API_DEPRECATED("Use +archivedDataWithRootObject:requiringSecureCoding:error: instead", macosx(10.2,10.14), ios(2.0,12.0), watchos(2.0,5.0), tvos(9.0,12.0));
+13750:  310 |     NSString *response = [SharedUtility launchCLT:[NSURL fileURLWithPath:kMFOpenCLTPath] withArguments:args error:nil];
+13758:   56 | + (NSString *)launchCLT:(NSURL *)executableURL withArguments:(NSArray<NSString *> *)arguments error:(NSError ** _Nullable)error;
+13772:  675 |             NSDictionary *launchdPlist_dict = [NSPropertyListSerialization propertyListWithData:launchdPlist_data options:NSPropertyListImmutable format:0 error:nil];
+13780:   45 | + (nullable id)propertyListWithData:(NSData *)data options:(NSPropertyListReadOptions)opt format:(nullable NSPropertyListFormat *)format error:(out NSError **)error API_AVAILABLE(macos(10.6), ios(4.0), watchos(2.0), tvos(9.0));
+13794:  740 |             NSMutableDictionary *newlaunchdPlist_dict = [NSPropertyListSerialization propertyListWithData:defaultlaunchdPlist_data options:NSPropertyListMutableContainersAndLeaves format:nil error:&error];
+13802:   45 | + (nullable id)propertyListWithData:(NSData *)data options:(NSPropertyListReadOptions)opt format:(nullable NSPropertyListFormat *)format error:(out NSError **)error API_AVAILABLE(macos(10.6), ios(4.0), watchos(2.0), tvos(9.0));
+13808:  507 |     NSString *launchctlOutput = [SharedUtility launchCLT:launchctlURL withArguments:@[@"list", identifier] error:nil];
+13816:   56 | + (NSString *)launchCLT:(NSURL *)executableURL withArguments:(NSArray<NSString *> *)arguments error:(NSError ** _Nullable)error;
+13819:  519 |     NSString *launchctlOutput = [SharedUtility launchCLT:launchctlURL withArguments:@[@"print", serviceTarget] error:nil];
+13827:   56 | + (NSString *)launchCLT:(NSURL *)executableURL withArguments:(NSArray<NSString *> *)arguments error:(NSError ** _Nullable)error;
+13830:  619 |     [NSFileManager.defaultManager removeItemAtURL:Locator.launchdPlistURL error:&error];
+13910:   82 |         NSURL *applicationSupportURL = [NSFileManager.defaultManager URLForDirectory:NSApplicationSupportDirectory inDomain:NSUserDomainMask appropriateForURL:nil create:NO error:nil];
+13918:  127 | - (nullable NSURL *)URLForDirectory:(NSSearchPathDirectory)directory inDomain:(NSSearchPathDomainMask)domain appropriateForURL:(nullable NSURL *)url create:(BOOL)shouldCreate error:(NSError **)error API_AVAILABLE(macos(10.6), ios(4.0), watchos(2.0), tvos(9.0));
+13924:  492 |             bool success = [NSFileManager.defaultManager createDirectoryAtURL: Locator.configURL.URLByDeletingLastPathComponent withIntermediateDirectories: YES attributes: nil error: &err]; /// [Aug 2025] Not sure what to choose for the `attributes:`.
+14750:/Users/runner/work/mac-mouse-fix/mac-mouse-fix/Shared/Utility/SharedUtility.m:774:72: warning: 'archivedDataWithRootObject:' is deprecated: first deprecated in macOS 10.14 - Use +archivedDataWithRootObject:requiringSecureCoding:error: instead [-Wdeprecated-declarations]
+14755:   47 | + (NSData *)archivedDataWithRootObject:(id)rootObject API_DEPRECATED("Use +archivedDataWithRootObject:requiringSecureCoding:error: instead", macosx(10.2,10.14), ios(2.0,12.0), watchos(2.0,5.0), tvos(9.0,12.0));
+14760:/Users/runner/work/mac-mouse-fix/mac-mouse-fix/Shared/Utility/SharedUtility.m:774:31: warning: 'unarchiveObjectWithData:' is deprecated: first deprecated in macOS 10.14 - Use +unarchivedObjectOfClass:fromData:error: instead [-Wdeprecated-declarations]
+14765:  154 | + (nullable id)unarchiveObjectWithData:(NSData *)data API_DEPRECATED("Use +unarchivedObjectOfClass:fromData:error: instead", macosx(10.2,10.14), ios(2.0,12.0), watchos(2.0,5.0), tvos(9.0,12.0));
+15656:/Users/runner/work/mac-mouse-fix/mac-mouse-fix/Shared/MessagePort/MFMessagePort.m:337:66: warning: 'archivedDataWithRootObject:' is deprecated: first deprecated in macOS 10.14 - Use +archivedDataWithRootObject:requiringSecureCoding:error: instead [-Wdeprecated-declarations]
+15661:   47 | + (NSData *)archivedDataWithRootObject:(id)rootObject API_DEPRECATED("Use +archivedDataWithRootObject:requiringSecureCoding:error: instead", macosx(10.2,10.14), ios(2.0,12.0), watchos(2.0,5.0), tvos(9.0,12.0));
+15663:/Users/runner/work/mac-mouse-fix/mac-mouse-fix/Shared/MessagePort/MFMessagePort.m:362:39: warning: 'unarchiveObjectWithData:' is deprecated: first deprecated in macOS 10.14 - Use +unarchivedObjectOfClass:fromData:error: instead [-Wdeprecated-declarations]
+15668:  154 | + (nullable id)unarchiveObjectWithData:(NSData *)data API_DEPRECATED("Use +unarchivedObjectOfClass:fromData:error: instead", macosx(10.2,10.14), ios(2.0,12.0), watchos(2.0,5.0), tvos(9.0,12.0));
+15670:/Users/runner/work/mac-mouse-fix/mac-mouse-fix/Shared/MessagePort/MFMessagePort.m:136:52: warning: 'unarchiveObjectWithData:' is deprecated: first deprecated in macOS 10.14 - Use +unarchivedObjectOfClass:fromData:error: instead [-Wdeprecated-declarations]
+15675:  154 | + (nullable id)unarchiveObjectWithData:(NSData *)data API_DEPRECATED("Use +unarchivedObjectOfClass:fromData:error: instead", macosx(10.2,10.14), ios(2.0,12.0), watchos(2.0,5.0), tvos(9.0,12.0));
+15677:/Users/runner/work/mac-mouse-fix/mac-mouse-fix/Shared/MessagePort/MFMessagePort.m:295:63: warning: 'archivedDataWithRootObject:' is deprecated: first deprecated in macOS 10.14 - Use +archivedDataWithRootObject:requiringSecureCoding:error: instead [-Wdeprecated-declarations]
+15682:   47 | + (NSData *)archivedDataWithRootObject:(id)rootObject API_DEPRECATED("Use +archivedDataWithRootObject:requiringSecureCoding:error: instead", macosx(10.2,10.14), ios(2.0,12.0), watchos(2.0,5.0), tvos(9.0,12.0));
+15721:  264 |         decoder = [((NSKeyedUnarchiver *)decoder) initForReadingFromData: archive error: &error];
+16136:  310 |     NSString *response = [SharedUtility launchCLT:[NSURL fileURLWithPath:kMFOpenCLTPath] withArguments:args error:nil];
+16144:   56 | + (NSString *)launchCLT:(NSURL *)executableURL withArguments:(NSArray<NSString *> *)arguments error:(NSError ** _Nullable)error;
+16158:  675 |             NSDictionary *launchdPlist_dict = [NSPropertyListSerialization propertyListWithData:launchdPlist_data options:NSPropertyListImmutable format:0 error:nil];
+16166:   45 | + (nullable id)propertyListWithData:(NSData *)data options:(NSPropertyListReadOptions)opt format:(nullable NSPropertyListFormat *)format error:(out NSError **)error API_AVAILABLE(macos(10.6), ios(4.0), watchos(2.0), tvos(9.0));
+16180:  740 |             NSMutableDictionary *newlaunchdPlist_dict = [NSPropertyListSerialization propertyListWithData:defaultlaunchdPlist_data options:NSPropertyListMutableContainersAndLeaves format:nil error:&error];
+16188:   45 | + (nullable id)propertyListWithData:(NSData *)data options:(NSPropertyListReadOptions)opt format:(nullable NSPropertyListFormat *)format error:(out NSError **)error API_AVAILABLE(macos(10.6), ios(4.0), watchos(2.0), tvos(9.0));
+16194:  507 |     NSString *launchctlOutput = [SharedUtility launchCLT:launchctlURL withArguments:@[@"list", identifier] error:nil];
+16202:   56 | + (NSString *)launchCLT:(NSURL *)executableURL withArguments:(NSArray<NSString *> *)arguments error:(NSError ** _Nullable)error;
+16205:  519 |     NSString *launchctlOutput = [SharedUtility launchCLT:launchctlURL withArguments:@[@"print", serviceTarget] error:nil];
+16213:   56 | + (NSString *)launchCLT:(NSURL *)executableURL withArguments:(NSArray<NSString *> *)arguments error:(NSError ** _Nullable)error;
+16216:  619 |     [NSFileManager.defaultManager removeItemAtURL:Locator.launchdPlistURL error:&error];
+16447:   82 |         NSURL *applicationSupportURL = [NSFileManager.defaultManager URLForDirectory:NSApplicationSupportDirectory inDomain:NSUserDomainMask appropriateForURL:nil create:NO error:nil];
+16455:  127 | - (nullable NSURL *)URLForDirectory:(NSSearchPathDirectory)directory inDomain:(NSSearchPathDomainMask)domain appropriateForURL:(nullable NSURL *)url create:(BOOL)shouldCreate error:(NSError **)error API_AVAILABLE(macos(10.6), ios(4.0), watchos(2.0), tvos(9.0));
+16461:  492 |             bool success = [NSFileManager.defaultManager createDirectoryAtURL: Locator.configURL.URLByDeletingLastPathComponent withIntermediateDirectories: YES attributes: nil error: &err]; /// [Aug 2025] Not sure what to choose for the `attributes:`.
+16615:   98 |     [SharedUtility launchCLT:xattrURL withArguments:@[@"-cr", untranslocatedURL.path] error:&error];
+16618:  107 |     [SharedUtility launchCLT:openURL withArguments:@[@"-n", @"-a", untranslocatedURL.path] error:&error];
+17447:** BUILD SUCCEEDED **
+5435:  264 |         decoder = [((NSKeyedUnarchiver *)decoder) initForReadingFromData: archive error: &error];
