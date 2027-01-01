@@ -23,12 +23,24 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p out
+          # Both Release targets increment this number by one.
+          base_version=$((24900 + GITHUB_RUN_NUMBER))
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $base_version" App/SupportFiles/Info.plist
           { sw_vers; xcodebuild -version; git rev-parse HEAD; } | tee out/info.txt
           xcodebuild -project "Mouse Fix.xcodeproj" -scheme "App - Release" -configuration Release \
             -destination 'generic/platform=macOS' -derivedDataPath build \
             ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO \
             build > out/build.log 2>&1 || { echo failed > out/result.txt; exit 0; }
-          ditto -c -k --keepParent "build/Build/Products/Release/Mac Mouse Fix.app" out/app.zip
+          app="build/Build/Products/Release/Mac Mouse Fix.app"
+          for bundle in "$app" "$app/Contents/Library/LoginItems/Mac Mouse Fix Helper.app"; do
+            actual=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$bundle/Contents/Info.plist" || true)
+            if [[ "$actual" != "$((base_version + 1))" ]]; then
+              echo "error: $bundle has CFBundleVersion $actual, expected $((base_version + 1))" >> out/build.log
+              echo failed > out/result.txt
+              exit 0
+            fi
+          done
+          ditto -c -k --keepParent "$app" out/app.zip
           echo succeeded > out/result.txt
 
       - name: Hand over the result
