@@ -287,6 +287,8 @@ static void handleDeviceMatching(void *context, IOReturn result, void *sender, I
         allowNestedReadOrWrite() /// [Sep 2026] SwitchMaster reads our state back (`someDeviceHasScrollWheel`, `maxButtonNumberAmongDevices`, etc.)
         SwitchMaster_AttachedDevicesChanged(_attachedDevices);
 
+        [newDevice.hiddenSideButtons startOnRunLoop:IOThread.runLoop];
+
         ///  Notify other objects
         //[Scroll decide];
         //[ButtonInputReceiver decide];
@@ -347,6 +349,7 @@ static void handleDeviceRemoval(void *context, IOReturn result, void *sender, IO
     } else {
         
         /// Remove
+        [attachedDevice.hiddenSideButtons stop];
         [_attachedDevices removeObject:attachedDevice];
         
         /// Reset cache
