@@ -13,7 +13,7 @@ step system; sw_vers; csrutil status; nvram boot-args 2>&1
 defaults write -g AppleLanguages '("zh-Hans-CN")'; defaults write -g AppleLocale zh_CN
 
 step install
-git clone -q --depth 1 -b build-output/self-build "https://github.com/$GITHUB_REPOSITORY.git" /tmp/build && cat /tmp/build/info.txt
+git clone -q --depth 1 -b build-output/ci/self-c "https://github.com/$GITHUB_REPOSITORY.git" /tmp/build && cat /tmp/build/info.txt
 ditto -x -k /tmp/build/app.zip /Applications
 /usr/libexec/PlistBuddy -c "Add com.apple.security.app-sandbox bool false" /tmp/app.entitlements >/dev/null
 codesign --force --deep -s - "$app/Contents/Frameworks/Sparkle.framework"
