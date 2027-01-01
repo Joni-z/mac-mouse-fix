@@ -234,6 +234,7 @@ class ClickCycle: NSObject {
                     state?.upTimer.invalidate()
                     state?.downTimer = CoolTimer.scheduledTimer(timeInterval: 0.25, repeats: false, block: { timer in
                         self.buttonQueue.async {
+                            if self.state == nil { return } /// The click was released or killed after the timer fired.
                             /// Callback
                             var c: [UnconditionalReleaseCallback] = []
                             triggerCallback(.hold, self.state!.clickLevel, device, button, &c)
